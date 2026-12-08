@@ -65,33 +65,25 @@
 .moment__intro { max-width: 39ch; }
 .moment__intro .editorial-link { margin-top: 12px; }
 @media (min-width: 1041px) {
-  .moment { background: var(--sd-paper); }
-  .moment__photo, .moment::after {
-    /* Percentages follow the photo's grid cell, including in the two-column layout. */
+  .moment {
+    grid-template-columns: min(54%, 1800px) minmax(0, 1fr);
+    background: var(--sd-paper);
+  }
+  .moment__photo {
     grid-area: 1 / 1 / 2 / 2;
     inset: 10%;
     width: 80%;
     height: 80%;
   }
-  .moment__content {
-    grid-area: 1 / 1;
-    padding-top: clamp(110px, 9.5vw, 170px);
-  }
-}
-/* Beyond this width the capped hero height would crop the upper rim of the plate. */
-@media (min-width: 2000px) {
-  .moment {
-    --photo-width: min(54%, 1800px);
-    grid-template-columns: var(--photo-width) 1fr;
-  }
   .moment::after {
-    background: none;
+    grid-area: 1 / 2 / 2 / 3;
+    inset: 10% 0;
+    background: var(--sd-ink);
   }
   .moment__content {
-    grid-column: 2;
+    grid-area: 1 / 2;
     justify-content: center;
-    padding: 100px var(--sd-gutter) 64px;
-    background: linear-gradient(to bottom, transparent 10%, var(--sd-ink) 10% 90%, transparent 90%);
+    padding: clamp(54px, 7vw, 100px) clamp(28px, 4vw, 112px);
   }
   .moment h1 { width: min(100%, 810px); }
 }
