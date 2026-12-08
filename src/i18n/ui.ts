@@ -11,7 +11,7 @@ export const ui = {
   de: {
     "site.title": "SCHÖNWALD | BHS tabletop",
     "site.description":
-      "SCHÖNWALD – eine Marke der BHS tabletop AG. Platzhaltertext – der finale Text folgt mit dem Design.",
+      "Porzellan für Restaurants und Hotels mit eigener Handschrift. Entdecken Sie KUMO, DELIGHT VIBES und ALLURE von SCHÖNWALD.",
 
     // Navigation
     "nav.home": "Startseite",
@@ -22,22 +22,6 @@ export const ui = {
     "nav.close": "Menü schließen",
     "nav.main": "Hauptnavigation",
 
-    // Startseite
-    "home.hero": "SCHÖNWALD",
-    "home.intro.heading": "Headline Platzhalter",
-    "home.intro.body":
-      "Platzhaltertext – der finale Text folgt mit dem Design. Hier steht später eine kurze Beschreibung von SCHÖNWALD, ihren Kollektionen und dem, was die Marke auszeichnet.",
-    "home.intro.cta": "Mehr zur Marke",
-    "home.collections.heading": "Kollektionen",
-    "home.collections.cta": "Zur Kollektionsübersicht",
-    "home.feed.heading": "#MySchoenwaldMoment",
-    "home.feed.body":
-      "Platzhaltertext – der finale Text folgt mit dem Design. Hier steht später eine kurze Beschreibung von SCHÖNWALD, ihren Kollektionen und dem, was die Marke auszeichnet.",
-    "home.feed.cta": "Mehr auf Instagram",
-    "home.contact.heading": "Headline Platzhalter",
-    "home.contact.body":
-      "Platzhaltertext – der finale Text folgt mit dem Design. Hier steht später eine kurze Beschreibung von SCHÖNWALD, ihren Kollektionen und dem, was die Marke auszeichnet.",
-    "home.contact.cta": "Kontakt aufnehmen",
 
     // Slider
     "slider.prev": "Zurück",
@@ -46,7 +30,7 @@ export const ui = {
     "feed.next": "Weitere Instagram-Beiträge",
 
     // Kontakt
-    "contact.email": "hallo@schoenwald.example",
+    "contact.email": "schoenwald@schoenwald.com",
 
     // Footer
     "footer.copy": "© 2026 BHS tabletop AG",
@@ -80,7 +64,7 @@ export const ui = {
   en: {
     "site.title": "SCHÖNWALD | BHS tabletop",
     "site.description":
-      "SCHÖNWALD – a brand of BHS tabletop AG. Placeholder text – final copy will follow with the design.",
+      "Porcelain for restaurants and hotels with a signature of their own. Explore KUMO, DELIGHT VIBES and ALLURE by SCHÖNWALD.",
 
     "nav.home": "Home",
     "nav.collections": "Collections",
@@ -90,28 +74,13 @@ export const ui = {
     "nav.close": "Close menu",
     "nav.main": "Main navigation",
 
-    "home.hero": "SCHÖNWALD",
-    "home.intro.heading": "Headline placeholder",
-    "home.intro.body":
-      "Placeholder text – final copy will follow with the design. This is where a short description of SCHÖNWALD, its collections and what makes the brand special will go.",
-    "home.intro.cta": "More about the brand",
-    "home.collections.heading": "Collections",
-    "home.collections.cta": "See all collections",
-    "home.feed.heading": "#MySchoenwaldMoment",
-    "home.feed.body":
-      "Placeholder text – final copy will follow with the design. This is where a short description of SCHÖNWALD, its collections and what makes the brand special will go.",
-    "home.feed.cta": "More on Instagram",
-    "home.contact.heading": "Headline placeholder",
-    "home.contact.body":
-      "Placeholder text – final copy will follow with the design. This is where a short description of SCHÖNWALD, its collections and what makes the brand special will go.",
-    "home.contact.cta": "Get in touch",
 
     "slider.prev": "Previous",
     "slider.next": "Next",
     "feed.prev": "Previous Instagram posts",
     "feed.next": "More Instagram posts",
 
-    "contact.email": "hallo@schoenwald.example",
+    "contact.email": "schoenwald@schoenwald.com",
 
     "footer.copy": "© 2026 BHS tabletop AG",
     "footer.impressum": "Legal notice",

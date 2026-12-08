@@ -30,8 +30,8 @@ const privacyPath = getLocalizedPath("/datenschutz", lang);
     z-index: 100;
     display: none;
     background: var(--color-surface);
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-    padding: 24px clamp(20px, 5vw, 60px);
+    border-top: 1px solid var(--color-rule);
+    padding: 12px var(--sd-gutter);
   }
   .pg-cookie.pg-cookie--visible {
     display: block;
@@ -68,6 +68,21 @@ const privacyPath = getLocalizedPath("/datenschutz", lang);
     flex-shrink: 0;
   }
 
+  .pg-cookie .pg-btn {
+    font-size: .9rem;
+    height: 40px;
+    padding-inline: 16px;
+  }
+  .pg-cookie .pg-btn--secondary {
+    background: transparent;
+    border: 1px solid var(--sd-clay);
+    color: var(--sd-ink);
+  }
+  @media (max-width: 799px) {
+    .pg-cookie__inner { gap: 8px; }
+    .pg-cookie__text { font-size: .84rem; }
+    .pg-cookie__actions { gap: 8px; }
+  }
   @media (min-width: 800px) {
     .pg-cookie__inner {
       flex-direction: row;

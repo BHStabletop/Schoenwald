@@ -1,32 +1,35 @@
 @import "tailwindcss";
 
-/* ---------------------------------------------------------------------------
-   SCHÖNWALD design tokens – PLATZHALTER bis zum Figma-Design
-   --------------------------------------------------------------------------- */
-
-/* PLATZHALTER: Hausschriften von SCHÖNWALD folgen mit dem Design (Dateien nach /public/fonts, @font-face hier). */
+@font-face {
+  font-family: "Albert Sans";
+  src: url("/fonts/albert-sans/AlbertSans-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
-  --color-ground: #000000;
-  --color-surface: #141414;
-  --color-text: #ffffff;
-  --color-text-muted: rgba(255, 255, 255, 0.72);
-  --color-accent: #1f4e79; /* PLATZHALTER */
-  --color-accent-contrast: #ffffff;
-  --color-rule: rgba(255, 255, 255, 0.45);
-  --color-placeholder: #d9d9d9;
-
-  --font-sans-stack:
-    "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial,
-    sans-serif;
-  --font-display-stack: Georgia, "Times New Roman", serif;
+  --sd-paper: #f0eee8;
+  --sd-ink: #2e110f;
+  --sd-clay: #803d20;
+  --sd-gutter: clamp(20px,5.6vw,112px);
+  --color-ground: var(--sd-paper);
+  --color-surface: #e6dfd5;
+  --color-text: var(--sd-ink);
+  --color-text-muted: #634f47;
+  --color-accent: var(--sd-clay);
+  --color-accent-contrast: var(--sd-paper);
+  --color-rule: #b6a699;
+  --color-placeholder: #d8cfc4;
+  --font-sans-stack: "Albert Sans", Arial, sans-serif;
+  --font-display-stack: "Canela", "Baskerville", "Baskerville Old Face", "Times New Roman", serif;
 
   /* Figma-Raster 1440px: Inhalt beginnt bei 250px, rechte Kante bei 1190px */
   --page-max: 1440px;
   --content-inset: clamp(20px, 17.36vw, 250px);
   --section-gap: clamp(96px, 14vw, 200px);
 
-  --radius-pill: 100px;
+  --radius-pill: 0;
   --button-height: 53px;
 
   --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -67,7 +70,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
@@ -121,7 +124,7 @@ img {
   transform: scale(0.985);
 }
 .pg-btn--dark {
-  background: var(--color-ground);
+  background: var(--sd-ink);
 }
 
 /* Versal-Label für Kollektions- und Serienname (Figma: 22px Bold, +1.1px) */

@@ -26,7 +26,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
   if (cached) return cached;
 
   if (!env.IG_ACCESS_TOKEN || !env.IG_BUSINESS_ID) {
-    return jsonResponse({ error: "not_configured", posts: [] }, 501);
+    return jsonResponse({ posts: [], configured: false }, 200, { "cache-control": "no-store" });
   }
 
   // Only show posts tagged with this hashtag (case-insensitive).

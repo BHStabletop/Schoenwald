@@ -5,7 +5,7 @@ interface Props {
 }
 
 const { tone = "accent", class: className = "" } = Astro.props;
-const src = tone === "white" ? "/images/logo-schoenwald-weiss.png" : "/images/logo-schoenwald-farbe.png";
+const src = tone === "white" ? "/images/editorial/schoenwald-germany.png" : "/images/logo-schoenwald-farbe.png";
 ---
 
 <img class:list={["pg-logo", className]} src={src} alt="SCHÖNWALD" width="625" height="104" />

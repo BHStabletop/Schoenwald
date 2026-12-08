@@ -1,98 +1,73 @@
 ---
-import { getLangFromUrl, useTranslations, getLocalizedPath } from "../i18n/ui";
-import { collections } from "../data/collections";
+import { getLangFromUrl } from "../i18n/ui";
 import { INSTAGRAM_URL } from "../consts";
-import PageHero from "./PageHero.astro";
-import Split from "./Split.astro";
-import Slider from "./Slider.astro";
 import FeedWall from "./FeedWall.astro";
+import "../styles/home.css";
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const path = (p: string) => getLocalizedPath(p, lang);
+const de = getLangFromUrl(Astro.url) === "de";
+const base = "https://www.bhs-tabletop.com/" + (de ? "de-de" : "en-en") + "/schoenwald/";
+const img = "/images/editorial/";
+const collections = [
+  { name: "KUMO", slug: "kumo", width: 728,
+    line: de ? "Sanft gerundet. Feines Noble China." : "Soft curves in fine Noble China." },
+  { name: "DELIGHT VIBES", slug: "delight-vibes", width: 728,
+    line: de ? "Feine Relieflinien fangen das Licht." : "Fine lines in relief catch the light." },
+  { name: "ALLURE", slug: "allure", width: 729,
+    line: de ? "Facetten in warmem BoneWhite." : "Faceted edges in warm BoneWhite." },
+];
 ---
+<div class="sd-home">
+  <section class="moment">
+    <img class="moment__photo" src={img+"austern.webp"} width="867" height="1115" fetchpriority="high"
+      alt={de ? "Eine Hand presst Zitrone über eine frisch geöffnete Auster." : "A hand squeezes lemon over a freshly opened oyster."} />
+    <div class="moment__content">
+      <h1><img src={img+"shape-the-moment.png"} width="2003" height="474" alt="Shape the moment." /></h1>
+      <div class="moment__intro">
+        <p>{de ? "Porzellan für Restaurants und Hotels mit eigener Handschrift. Seit 1879 in Schönwald." : "Porcelain for restaurants and hotels with a signature of their own. Since 1879 in Schönwald."}</p>
+        <a class="editorial-link" href="#kollektionen"><span>{de ? "Kollektionen entdecken" : "Explore the collections"}</span> <i aria-hidden="true">↓</i></a>
+      </div>
+    </div>
+  </section>
 
-<PageHero title={t("home.hero")} image="/images/home-hero.jpg" />
+  <section id="kollektionen" class="selection">
+    <div class="section-top">
+      <h2>{de ? "Die Kollektionen" : "The collections"}</h2>
+      <a class="editorial-link" href={base}><span>{de ? "Alle Kollektionen" : "All collections"}</span> <i aria-hidden="true">↗</i></a>
+    </div>
+    <div class="collection-grid">
+      {collections.map(c => <a class="collection" href={base+c.slug+"/"}>
+        <div class="collection__photo"><img src={img+c.slug+".webp"} alt="" width={c.width} height="850" loading="lazy" /></div>
+        <div class="collection__title"><h3>{c.name}</h3><span aria-hidden="true">↗</span></div>
+        <p>{c.line}</p>
+      </a>)}
+    </div>
+  </section>
 
-<section class="pg-section pg-intro">
-  <h2>{t("home.intro.heading")}</h2>
-  <p class="pg-lead">{t("home.intro.body")}</p>
-  <a class="pg-btn" href={path("/ueber-die-marke")}>{t("home.intro.cta")}</a>
-</section>
+  <section class="service">
+    <div class="service__copy">
+      <h2>{de ? "Der Moment am Tisch" : "The moment at the table"}</h2>
+      <p>{de ? "Eine Tasse, mit beiden Händen gereicht. Über dem weißen Rand leuchten rosa Blüten auf goldener Brühe." : "A cup offered with both hands. Just above the white rim, pink petals float on a golden broth."}</p>
+    </div>
+    <img src={img+"service.webp"} width="1560" height="916" loading="lazy"
+      alt={de ? "Zwei Hände halten die Untertasse. In der weißen Tasse schwimmen Blüten auf einer Brühe." : "Two hands hold the saucer. Flower petals float on broth in the white cup."} />
+  </section>
 
-<Split heading={t("home.collections.heading")} bleed>
-  <Slider label={t("home.collections.heading")}>
-    {
-      collections.map((c) => (
-        <a class="pg-teaser" href={path(`/kollektionen/${c.slug}`)}>
-          <img src={c.teaser} alt="" loading="lazy" />
-          <span class="pg-label">{c.name}</span>
-        </a>
-      ))
-    }
-  </Slider>
-  <a class="pg-btn pg-home__more" href={path("/kollektionen")}>{t("home.collections.cta")}</a>
-</Split>
+  <section id="design" class="studio">
+    <img src={img+"atelier.webp"} width="943" height="1100" loading="lazy"
+      alt={de ? "Das Designteam begutachtet Porzellanformen im Atelier." : "The design team examines porcelain shapes in the studio."} />
+    <div class="studio__copy">
+      <h2>{de ? "Die Form trägt eine Handschrift." : "Every form has a signature."}</h2>
+      <p>{de ? "Bei KUMO lässt Claudia Schoemig die Kontur einer Schale weich auslaufen. Carsten Gollnick gibt ALLURE eine facettierte Fahne, auf der das Licht von Fläche zu Fläche wandert." : "For KUMO, Claudia Schoemig lets the outline of a bowl fall into a soft curve. Carsten Gollnick gives ALLURE a faceted rim that carries light from one plane to the next."}</p>
+      <a class="editorial-link" href={base+"kumo/"}><span>{de ? "KUMO ansehen" : "Discover KUMO"}</span> <i aria-hidden="true">↗</i></a>
+    </div>
+  </section>
 
-<Split heading={t("home.feed.heading")} side="right" bleed>
-  <FeedWall />
-</Split>
-
-<section class="pg-section pg-intro pg-intro--feed">
-  <p class="pg-lead">{t("home.feed.body")}</p>
-  <a class="pg-btn" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">{t("home.feed.cta")}</a>
-</section>
-
-<Split heading={t("home.contact.heading")} id="kontakt" bleed>
-  <img class="pg-home__stage" src="/images/home-contact.jpg" alt="" loading="lazy" />
-  <p class="pg-lead pg-home__contact">{t("home.contact.body")}</p>
-  <a class="pg-btn" href={`mailto:${t("contact.email")}`}>{t("home.contact.cta")}</a>
-</Split>
-
-<style>
-  .pg-intro {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 40px;
-    padding-inline: 20px;
-  }
-  .pg-intro h2 {
-    margin: 0;
-    font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
-    line-height: 1.05;
-  }
-  .pg-intro--feed {
-    padding-top: 0;
-  }
-
-  .pg-teaser {
-    display: grid;
-    gap: 22px;
-    width: clamp(240px, 26.4vw, 380px);
-    text-decoration: none;
-  }
-  .pg-teaser img {
-    width: 100%;
-    aspect-ratio: 380 / 520;
-    object-fit: cover;
-    background: var(--color-surface);
-  }
-  .pg-teaser:hover .pg-label {
-    color: var(--color-accent);
-  }
-  .pg-home__more {
-    margin-top: 64px;
-  }
-
-  .pg-home__stage {
-    width: 100%;
-    aspect-ratio: 1030 / 454;
-    object-fit: cover;
-    background: var(--color-surface);
-  }
-  .pg-home__contact {
-    margin: clamp(32px, 4vw, 56px) 0 48px;
-  }
-</style>
+  <section class="social" aria-label="Instagram">
+    <a class="editorial-link" href={INSTAGRAM_URL}><span>#MySchoenwaldMoment</span> <i aria-hidden="true">↗</i></a>
+    <FeedWall />
+  </section>
+  <section class="contact" id="kontakt">
+    <h2>{de ? "Ihr Tisch. Ihre Handschrift." : "Your table. Your signature."}</h2>
+    <a class="editorial-link" href="mailto:schoenwald@schoenwald.com"><span>{de ? "Kontakt aufnehmen" : "Get in touch"}</span> <i aria-hidden="true">↗</i></a>
+  </section>
+</div>

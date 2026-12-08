@@ -12,6 +12,8 @@ const t = useTranslations(lang);
     <a href={getLocalizedPath("/", lang)} class="pg-footer__logo"><Logo tone="white" /></a>
 
     <nav class="pg-footer__links" aria-label="Footer">
+      <a href={getLocalizedPath("/ueber-die-marke", lang)}>{t("nav.about")}</a>
+      <a href={getLocalizedPath("/kollektionen", lang)}>{t("nav.collections")}</a>
       <a href={getLocalizedPath("/impressum", lang)}>{t("footer.impressum")}</a>
       <a href={getLocalizedPath("/datenschutz", lang)}>{t("footer.datenschutz")}</a>
       <a href={getLocalizedPath("/#kontakt", lang)}>{t("nav.contact")}</a>
@@ -33,13 +35,13 @@ const t = useTranslations(lang);
 
 <style>
   .pg-footer {
-    background: var(--color-accent);
+    background: var(--sd-ink);
     color: #fff;
   }
   .pg-footer__inner {
     max-width: var(--page-max);
     margin: 0 auto;
-    padding: clamp(48px, 6.3vw, 91px) var(--content-inset) 40px;
+    padding: clamp(40px, 5vw, 80px) var(--sd-gutter) 40px;
     display: grid;
     grid-template-columns: 1fr auto;
     grid-template-areas:
@@ -60,8 +62,8 @@ const t = useTranslations(lang);
     gap: 12px clamp(24px, 3vw, 40px);
   }
   .pg-footer__links a {
-    font-weight: 700;
-    font-size: 1.25rem;
+    font-weight: 500;
+    font-size: 1rem;
     text-decoration: none;
   }
   .pg-footer__links a:hover,
