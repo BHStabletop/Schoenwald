@@ -1,11 +1,12 @@
 ---
 import DisplayTitle from "./DisplayTitle.astro";
-import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
-import { catalogue, sections } from "../data/catalogue";
+import { getLangFromUrl } from "../i18n/ui";
+import { catalogue, getBhsRangeUrl, sections } from "../data/catalogue";
 import "../styles/editorial.css";
 
 const lang = getLangFromUrl(Astro.url);
 const de = lang === "de";
+const bhsBrand = getBhsRangeUrl(lang);
 ---
 <div class="journal">
   <header class="journal-cover">
@@ -22,14 +23,17 @@ const de = lang === "de";
     {sections.map(section => <section id={section.id} class="portfolio-group">
       <h2>{section.label[lang]}</h2>
       <div class="portfolio-grid">
-        {catalogue.filter(item => item.section === section.id).map(item =>
-          <a class="folio" href={getLocalizedPath("/kollektionen/"+item.slug+"/", lang)}>
+        {catalogue.filter(item => item.section === section.id).map(item => {
+          const href = getBhsRangeUrl(lang, item.slug);
+          return <a class="folio" href={href}>
             <img src={"/images/editorial/"+item.slug+".webp"} alt="" loading="lazy" width="720" height="790" />
             <h3>{item.name}<span aria-hidden="true">↗</span></h3>
             <p>{item.lead[lang]}</p>
-          </a>)}
+            {href === bhsBrand && <small>{de ? "Zum SCHÖNWALD-Sortiment bei BHS" : "View the SCHÖNWALD range at BHS"}</small>}
+          </a>;
+        })}
       </div>
     </section>)}
-    <a class="text-link range-link" href={"https://www.bhs-tabletop.com/"+(de ? "de-de" : "en-en")+"/schoenwald/"}>{de ? "Zum Schönwald-Sortiment bei BHS tabletop" : "Explore the Schönwald range at BHS tabletop"} <span aria-hidden="true">↗</span></a>
+    <a class="text-link range-link" href={bhsBrand}>{de ? "Zum Schönwald-Sortiment bei BHS tabletop" : "Explore the Schönwald range at BHS tabletop"} <span aria-hidden="true">↗</span></a>
   </div>
 </div>

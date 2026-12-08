@@ -1,0 +1,55 @@
+---
+import DisplayTitle from "./DisplayTitle.astro";
+import { getBhsRangeUrl } from "../data/catalogue";
+import { getLangFromUrl } from "../i18n/ui";
+
+const lang = getLangFromUrl(Astro.url);
+const de = lang === "de";
+---
+
+<section id="kumo-award" class="kumo-spread" aria-label="KUMO">
+  <div class="kumo-spread__editorial">
+    <header lang="en">
+      <DisplayTitle lead="Creations in the" stacked>Spotlight</DisplayTitle>
+    </header>
+    <img class="kumo-spread__dessert" src="/images/editorial/kumo-dessert.webp" width="505" height="555" loading="lazy"
+      alt={de ? "Ein goldenes Dessert in einer weißen KUMO-Schale mit sanft geschwungenem Rand." : "A golden dessert in a white KUMO bowl with a gently curved rim."} />
+    <div class="kumo-spread__notes">
+      <p>{de ? "KUMO macht Noble China zur ruhigen Bühne der Spitzenküche. Sanft geschwungene und klar gerundete Formen begegnen sich und rücken jedes Gericht in den Mittelpunkt. Bei KUMO VELVET setzen mattierte Flächen einen samtigen Akzent." : "KUMO turns Noble China into a quiet stage for haute cuisine. Gently curved and distinctly rounded shapes meet and bring every dish to the centre. In KUMO VELVET, matt surfaces add a velvety accent."}</p>
+      <p class="kumo-spread__credit">Design: Claudia Schoemig<br /><span lang="en">German Design Award 2027 · Winner</span></p>
+      <a class="editorial-link" href={getBhsRangeUrl(lang, "kumo")}><span>{de ? "KUMO bei BHS entdecken" : "Explore KUMO at BHS"}</span><i aria-hidden="true">↗</i></a>
+    </div>
+  </div>
+  <img class="kumo-spread__porcelain" src="/images/editorial/kumo-porcelain.webp" width="1186" height="1452" loading="lazy"
+    alt={de ? "Weiße KUMO-Teller und Schalen von oben. Kreisrunde und wolkenförmige Konturen liegen nebeneinander." : "White KUMO plates and bowls viewed from above, with round and cloud-like silhouettes side by side."} />
+</section>
+
+<style>
+  .kumo-spread {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    background: var(--sd-paper);
+    color: var(--sd-ink);
+  }
+  .kumo-spread__editorial {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(24px, 2.8vw, 52px);
+    padding: clamp(36px, 4vw, 76px) var(--sd-gutter);
+  }
+  .kumo-spread header { text-align: center; }
+  .kumo-spread :global(.display-title) { font-size: clamp(2.35rem, 4.55vw, 5.3rem); }
+  .kumo-spread :global(.type-accent) { margin-inline: auto; }
+  .kumo-spread__dessert { width: min(22vw, 410px); height: auto; }
+  .kumo-spread__porcelain { width: 100%; height: 100%; object-fit: cover; }
+  .kumo-spread__notes { width: min(100%, 46ch); }
+  .kumo-spread__notes .kumo-spread__credit { margin: 1.15rem 0 .4rem; font-size: .9rem; }
+  .kumo-spread .editorial-link span { text-decoration: underline; text-underline-offset: .23em; }
+  @media (max-width: 760px) {
+    .kumo-spread { grid-template-columns: 1fr; }
+    .kumo-spread__dessert { width: min(64%, 310px); }
+    .kumo-spread__porcelain { height: auto; }
+  }
+</style>

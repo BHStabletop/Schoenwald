@@ -131,8 +131,6 @@
   border-radius: 50%;
   background: currentColor;
 }
-.table-story__proofs a { text-decoration: underline; text-underline-offset: .22em; }
-.table-story__proofs a:hover { color: var(--sd-ink); }
 .selection__action {
   display: flex;
   justify-content: center;

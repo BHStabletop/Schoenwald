@@ -3,6 +3,19 @@ import type { Lang } from "../i18n/ui";
 type Copy = Record<Lang, string>;
 const copy = (de: string, en: string): Copy => ({ de, en });
 
+const bhsRangePaths: Partial<Record<string, Copy>> = {
+  "shiro-glaze": copy("shiro-gesamt", "shiro-total"),
+  moments: copy("dekore/moments", "decors/moments"),
+  // LIVO has no published BHS product range yet.
+  livo: copy("", ""),
+};
+
+export function getBhsRangeUrl(lang: Lang, slug = ""): string {
+  const path = bhsRangePaths[slug]?.[lang] ?? slug;
+  const locale = lang === "de" ? "de-de" : "en-en";
+  return `https://www.bhs-tabletop.com/${locale}/schoenwald/${path ? path + "/" : ""}`;
+}
+
 export const sections = [
   { id: "premium", label: copy("Premium", "Premium") },
   { id: "elegant", label: copy("Elegant", "Elegant") },
