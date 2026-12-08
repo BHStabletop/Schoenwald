@@ -96,7 +96,7 @@
   .moment__intro { grid-area: 2 / 1; padding: 18px var(--sd-gutter) 12px; }
   .moment__intro .editorial-link { margin-top: 2px; }
 }
-.selection,.studio,.social { padding-inline: var(--sd-gutter); max-width: 1880px; margin-inline: auto; }
+.selection,.studio { padding-inline: var(--sd-gutter); max-width: 1880px; margin-inline: auto; }
 .selection {
   padding-block: clamp(32px,3.8vw,68px) clamp(60px,8vw,130px);
 }
@@ -167,8 +167,6 @@
 @container (max-width: 370px) {
   .studio__awards { grid-template-columns: repeat(3, max-content); }
 }
-.social { padding-bottom:clamp(32px,4vw,72px); }
-.social:not(:has(.pg-wall__tile[href])) { display:none; }
 .contact {
   --sd-heading:var(--sd-paper);
   background:var(--sd-ink);

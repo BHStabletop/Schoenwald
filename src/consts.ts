@@ -3,5 +3,5 @@
 // Example: "GTM-XXXXXXX"
 export const GTM_ID = "";
 
-export const INSTAGRAM_URL = "https://www.instagram.com/schoenwald.tableware/";
-export const INSTAGRAM_HANDLE = "schoenwald.tableware";
+export const INSTAGRAM_HANDLE = "bhs.tabletop";
+export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;

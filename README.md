@@ -43,7 +43,7 @@ npx wrangler pages dev dist
 
 1. **Branding:** Farben/Fonts in `src/styles/global.css` (`:root`-Tokens).
 2. **Texte:** `src/i18n/ui.ts` (de + en).
-3. **Instagram-Profil-Link:** `profileUrl`-Prop an `<InstagramFeed />`.
+3. **Instagram-Profil:** `INSTAGRAM_HANDLE` in `src/consts.ts`.
 4. **Analytics:** `GTM_ID` in `src/consts.ts` setzen (leer = GTM aus).
 5. **Rechtliches:** Impressum-/Datenschutz-Seiten unter `src/pages/` ergänzen
    (das Cookie-Banner verlinkt bereits auf `/datenschutz`).
@@ -52,7 +52,7 @@ npx wrangler pages dev dist
 
 1. Dieses Repo im Cloudflare-Dashboard als neues Pages-Projekt verbinden.
 2. Build-Befehl: `npm run build` — Output-Verzeichnis: `dist`.
-3. Für den Instagram-Feed als Secrets hinterlegen:
+3. Die Vorschau liest den veröffentlichten Schönwald-Feed von `https://schoenwald.pages.dev/api/instagram`. Solange er keine Beiträge liefert, zeigt die Startseite gekennzeichnete Katalogmotive. Für eine direkte Meta-Anbindung als Secrets hinterlegen:
    - `IG_ACCESS_TOKEN` (Meta-Langzeit-Token, eigener Account)
    - `IG_BUSINESS_ID`
    - optional `IG_HASHTAG` (Filter; leer = alle Beiträge)

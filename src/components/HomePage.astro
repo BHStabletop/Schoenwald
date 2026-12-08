@@ -6,7 +6,6 @@ import KumoSpotlight from "./KumoSpotlight.astro";
 import { catalogue } from "../data/catalogue";
 import DisplayTitle from "./DisplayTitle.astro";
 import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
-import { INSTAGRAM_URL } from "../consts";
 import FeedWall from "./FeedWall.astro";
 import "../styles/home.css";
 
@@ -110,10 +109,7 @@ const collections = [
     </div>
   </section>
 
-  <section class="social" aria-label="Instagram">
-    <a class="editorial-link" href={INSTAGRAM_URL}><span>#MySchoenwaldMoment</span> <i aria-hidden="true">↗</i></a>
-    <FeedWall />
-  </section>
+  <FeedWall />
   <section class="contact" id="kontakt">
     <DisplayTitle lead={de ? "Ihr Tisch." : "Your table."} stacked>{de ? "Ihre Handschrift." : "Your signature."}</DisplayTitle>
     <a class="editorial-link" href="mailto:schoenwald@schoenwald.com"><span>{de ? "Kontakt aufnehmen" : "Get in touch"}</span> <i aria-hidden="true">↗</i></a>

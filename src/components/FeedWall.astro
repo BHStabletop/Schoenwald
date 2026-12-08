@@ -1,180 +1,158 @@
 ---
+import DisplayTitle from "./DisplayTitle.astro";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "../consts";
 import { getLangFromUrl, useTranslations } from "../i18n/ui";
 
-/**
- * Versetztes Kachelraster (Figma „Made to be seen“). Füllt sich aus /api/instagram, sonst bleiben neutrale Flächen.
- * Gibt es mehr Posts als Kacheln, blättern die Pfeile karussellartig durch weitere Beiträge (Endlosschleife).
- */
-const rows = [4, 5];
-const t = useTranslations(getLangFromUrl(Astro.url));
+const lang = getLangFromUrl(Astro.url);
+const de = lang === "de";
+const t = useTranslations(lang);
+const selection = [
+  { image: "shiro-glaze", alt: de ? "Eine Servicekraft hält eine graue Schale mit einem angerichteten Gericht." : "A server holds a grey bowl with a plated dish." },
+  { image: "moments-detail", alt: de ? "Ein Gedeck mit Tasse und Gebäck, von oben fotografiert." : "A cup and a pastry at a place setting, photographed from above." },
+  { image: "create", alt: de ? "Pommes frites und Kaviar auf weißem Porzellan auf einem Marmortisch." : "French fries and caviar on white porcelain on a marble table." },
+  { image: "coffee-tasting", alt: de ? "Weiße Kaffeetassen und eine Glaskanne auf einem runden Holztablett." : "White coffee cups and a glass carafe on a round wooden tray." },
+];
 ---
-
-<div class="pg-feed" data-feed>
-  <div class="pg-wall" data-feed-wall>
-    {
-      rows.map((count, r) => (
-        <div class:list={["pg-wall__row", `pg-wall__row--${r}`]}>
-          {Array.from({ length: count }, () => (
-            <a class="pg-wall__tile" tabindex="-1" aria-hidden="true" />
-          ))}
-        </div>
-      ))
-    }
-  </div>
-
-  <div class="pg-feed__controls" data-feed-controls hidden>
-    <button type="button" data-prev aria-label={t("feed.prev")}>
-      <svg width="12" height="19" viewBox="0 0 12 19" aria-hidden="true"><path d="M10 2 3 9.5 10 17" fill="none" stroke="currentColor" stroke-width="3"></path></svg>
-    </button>
-    <button type="button" data-next aria-label={t("feed.next")}>
-      <svg width="12" height="19" viewBox="0 0 12 19" aria-hidden="true"><path d="m2 2 7 7.5L2 17" fill="none" stroke="currentColor" stroke-width="3"></path></svg>
-    </button>
-  </div>
-</div>
-
+<section class="social" id="instagram" aria-label="Instagram" data-feed>
+  <header class="social__header">
+    <DisplayTitle lead={de ? "Schönwald auf" : "Schönwald on"} stacked>Instagram</DisplayTitle>
+    <a class="editorial-link" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+      <span>@{INSTAGRAM_HANDLE}</span> <i aria-hidden="true">↗</i>
+    </a>
+  </header>
+  <figure>
+    <div class="social__grid" data-grid>
+      {selection.map(photo => <img src={"/images/editorial/" + photo.image + ".webp"} alt={photo.alt} width="400" height="480" loading="lazy" decoding="async" />)}
+    </div>
+    <figcaption class="social__meta">
+      <span data-source>{de ? "Aus dem Schönwald-Katalog" : "From the Schönwald catalogue"}</span>
+      <div class="social__controls" data-controls hidden>
+        <button type="button" data-prev aria-label={t("feed.prev")}>←</button>
+        <span data-page aria-live="polite" aria-atomic="true"></span>
+        <button type="button" data-next aria-label={t("feed.next")}>→</button>
+      </div>
+    </figcaption>
+  </figure>
+</section>
 <style>
-  .pg-feed {
-    position: relative;
+  .social {
+    max-width: 1880px;
+    margin-inline: auto;
+    padding: clamp(52px, 6vw, 108px) var(--sd-gutter);
   }
-  .pg-wall {
-    --tile: clamp(120px, 15.3vw, 220px);
-    --gap: 20px;
-    display: grid;
-    gap: 23px;
-    overflow: hidden;
-  }
-  .pg-wall__row {
+  .social__header, .social__meta, .social__controls {
     display: flex;
-    justify-content: flex-end;
-    gap: var(--gap);
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
   }
-  .pg-wall__row--1 {
-    margin-right: calc(var(--tile) * -0.5);
-  }
-  .pg-wall__tile {
-    flex: none;
-    width: var(--tile);
-    aspect-ratio: 220 / 245;
-    background: var(--color-placeholder) center / cover no-repeat;
-    transition:
-      opacity 0.35s ease,
-      transform 0.35s ease;
-  }
-  .pg-wall__tile[href]:hover {
-    filter: brightness(1.1);
-  }
-  .pg-wall__tile.is-out {
-    opacity: 0;
-    transform: translateX(var(--shift, -24px));
-  }
-
-  .pg-feed__controls {
-    display: flex;
-    justify-content: flex-end;
-    gap: 20px;
-    margin-top: 24px;
-    padding-right: 6px;
-  }
-  .pg-feed__controls[hidden] {
-    display: none;
-  }
-  .pg-feed__controls button {
+  .social__header { align-items: flex-end; margin-bottom: clamp(22px, 3vw, 48px); }
+  figure { margin: 0; }
+  .social__grid {
     display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    margin: -6px;
-    background: none;
-    border: 0;
-    color: #fff;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(8px, 1.2vw, 20px);
+  }
+  .social__grid :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+  }
+  .social__grid :global(a) { display: block; }
+  .social__meta { margin-top: 12px; color: var(--sd-clay); font-size: .9rem; }
+  .social__controls { gap: 10px; font-variant-numeric: tabular-nums; }
+  .social__controls[hidden] { display: none; }
+  .social__controls button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    color: inherit;
+    background: transparent;
     cursor: pointer;
   }
-  .pg-feed__controls button:hover {
-    color: var(--color-accent);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .pg-wall__tile.is-out {
-      transform: none;
-    }
+  .social__controls button:disabled { opacity: .4; cursor: default; }
+  @media (max-width: 680px) {
+    .social__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-
 <script>
-  type Post = { mediaUrl?: string; permalink: string; caption?: string };
+  type Post = { id: string; caption?: string; permalink: string };
+  const pageSize = 4;
 
-  const feed = document.querySelector<HTMLElement>("[data-feed]");
-  const tiles = feed ? [...feed.querySelectorAll<HTMLAnchorElement>(".pg-wall__tile")] : [];
-  const controls = feed?.querySelector<HTMLElement>("[data-feed-controls]");
+  async function makeTile(post: Post) {
+    const image = new Image(400, 480);
+    image.alt = post.caption?.trim().slice(0, 150) || (document.documentElement.lang === "de" ? "Beitrag auf Instagram ansehen" : "View post on Instagram");
+    image.src = "/api/instagram-image/" + post.id;
+    try { await image.decode(); } catch { return null; }
+    const link = document.createElement("a");
+    link.href = post.permalink;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.append(image);
+    return link;
+  }
 
-  const fill = (posts: Post[], start: number) => {
-    tiles.forEach((tile, i) => {
-      const post = posts[(start + i) % posts.length];
-      if (!post || (posts.length < tiles.length && i >= posts.length)) return;
-      tile.href = post.permalink;
-      tile.target = "_blank";
-      tile.rel = "noopener noreferrer";
-      tile.removeAttribute("tabindex");
-      tile.removeAttribute("aria-hidden");
-      tile.setAttribute("aria-label", post.caption?.slice(0, 120) || "Instagram");
-      tile.style.backgroundImage = `url("${post.mediaUrl}")`;
-    });
-  };
+  async function loadFeed(section: HTMLElement) {
+    const response = await fetch("/api/instagram");
+    if (!response.ok) return;
+    const { posts, hashtag } = await response.json();
+    if (!Array.isArray(posts)) return;
+    const available: Post[] = posts.filter(post => post && /^\d{10,24}$/.test(post.id)
+      && /^https:\/\/(?:www\.)?instagram\.com\/(?:p|reels?)\/[\w-]+\/?$/.test(post.permalink));
+    if (!available.length) return;
 
-  const preload = (posts: Post[], start: number) =>
-    Promise.all(
-      tiles.map(
-        (_, i) =>
-          new Promise<void>((resolve) => {
-            const img = new Image();
-            img.onload = img.onerror = () => resolve();
-            img.src = posts[(start + i) % posts.length].mediaUrl!;
-          }),
-      ),
-    );
+    const grid = section.querySelector<HTMLElement>("[data-grid]")!;
+    const source = section.querySelector<HTMLElement>("[data-source]")!;
+    const controls = section.querySelector<HTMLElement>("[data-controls]")!;
+    const counter = section.querySelector<HTMLElement>("[data-page]")!;
+    const previous = section.querySelector<HTMLButtonElement>("[data-prev]")!;
+    const next = section.querySelector<HTMLButtonElement>("[data-next]")!;
+    let index = 0;
+    let loading = false;
+    async function showPage(offset: number) {
+      if (loading) return;
+      loading = true;
+      try {
+        index += offset;
+        while (available.length) {
+          index = Math.max(0, Math.min(index, Math.ceil(available.length / pageSize) - 1));
+          const start = index * pageSize;
+          const batch = available.slice(start, start + pageSize);
+          const tiles = (await Promise.all(batch.map(makeTile))).filter(tile => tile !== null);
+          if (!tiles.length) {
+            available.splice(start, batch.length);
+            continue;
+          }
+          grid.replaceChildren(...tiles);
+          source.textContent = hashtag === "myschoenwaldmoment" ? "#MySchoenwaldMoment" : "Instagram";
+          const pages = Math.ceil(available.length / pageSize);
+          controls.hidden = pages < 2;
+          previous.disabled = index === 0;
+          next.disabled = index + 1 >= pages;
+          counter.textContent = (index + 1) + " / " + pages;
+          return;
+        }
+        controls.hidden = true;
+      } finally {
+        loading = false;
+      }
+    }
+    previous.addEventListener("click", () => showPage(-1));
+    next.addEventListener("click", () => showPage(1));
+    await showPage(0);
+  }
 
-  if (feed && tiles.length) {
-    fetch("/api/instagram")
-      .then((r) => (r.ok ? r.json() : { posts: [] }))
-      .then((data: { posts?: Post[] }) => {
-        const posts = (data.posts ?? []).filter((p) => p.mediaUrl);
-        if (!posts.length) return;
-
-        let start = 0;
-        fill(posts, start);
-        if (posts.length <= tiles.length || !controls) return;
-
-        controls.hidden = false;
-        let busy = false;
-        const go = async (dir: 1 | -1) => {
-          if (busy) return;
-          busy = true;
-          const n = posts.length;
-          const next = (((start + dir * tiles.length) % n) + n) % n;
-          const ready = preload(posts, next);
-
-          feed.style.setProperty("--shift", dir > 0 ? "-24px" : "24px");
-          tiles.forEach((tile, i) => {
-            tile.style.transitionDelay = `${i * 30}ms`;
-            tile.classList.add("is-out");
-          });
-          await Promise.all([ready, new Promise((r) => setTimeout(r, 350 + tiles.length * 30))]);
-
-          start = next;
-          fill(posts, start);
-          feed.style.setProperty("--shift", dir > 0 ? "24px" : "-24px");
-          tiles.forEach((tile) => {
-            tile.style.transition = "none";
-            tile.getBoundingClientRect();
-            tile.style.transition = "";
-            tile.classList.remove("is-out");
-          });
-          setTimeout(() => (busy = false), 350 + tiles.length * 30);
-        };
-
-        controls.querySelector("[data-prev]")?.addEventListener("click", () => go(-1));
-        controls.querySelector("[data-next]")?.addEventListener("click", () => go(1));
-      })
-      .catch(() => {});
+  const section = document.querySelector<HTMLElement>("[data-feed]");
+  if (section) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      loadFeed(section).catch(() => { /* Keep the catalogue selection on screen. */ });
+    }, { rootMargin: "500px" });
+    observer.observe(section);
   }
 </script>

@@ -1,4 +1,4 @@
-interface Env {
+export interface Env {
   IG_ACCESS_TOKEN: string;
   IG_BUSINESS_ID: string;
   // Optional override: only posts whose caption contains this hashtag are returned
@@ -18,7 +18,9 @@ interface InstagramMedia {
   comments_count?: number;
 }
 
-export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
+export const onRequestGet: PagesFunction<Env> = ({ env, request }) => getFeed(env, request);
+
+export async function getFeed(env: Env, request: Request): Promise<Response> {
   const cache = caches.default;
   const cacheKey = new Request(request.url, request);
 
@@ -26,6 +28,24 @@ export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
   if (cached) return cached;
 
   if (!env.IG_ACCESS_TOKEN || !env.IG_BUSINESS_ID) {
+    const source = new URL("https://schoenwald.pages.dev/api/instagram");
+    if (new URL(request.url).hostname !== source.hostname) {
+      try {
+        const upstream = await fetch(source.href);
+        if (upstream.ok) {
+          const feed = await upstream.json<{ hashtag?: string; posts?: unknown[] }>();
+          if (feed.hashtag === "myschoenwaldmoment" && Array.isArray(feed.posts)) {
+            const response = jsonResponse({ hashtag: feed.hashtag, posts: feed.posts }, 200, {
+              "cache-control": "public, max-age=900",
+            });
+            await cache.put(cacheKey, response.clone());
+            return response;
+          }
+        }
+      } catch {
+        // The catalogue gallery remains visible while the public feed is unavailable.
+      }
+    }
     return jsonResponse({ posts: [], configured: false }, 200, { "cache-control": "no-store" });
   }
 
@@ -87,7 +107,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
 
   await cache.put(cacheKey, response.clone());
   return response;
-};
+}
 
 function jsonResponse(body: unknown, status: number, extraHeaders: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
