@@ -43,13 +43,13 @@ const de = lang === "de";
   .kumo-spread :global(.display-title) { font-size: clamp(2.35rem, 4.55vw, 5.3rem); }
   .kumo-spread :global(.type-accent) { margin-inline: auto; }
   .kumo-spread__dessert { width: min(22vw, 410px); height: auto; }
-  .kumo-spread__porcelain { width: 100%; height: 100%; object-fit: cover; }
+  .kumo-spread__porcelain { order: -1; width: 100%; height: 100%; object-fit: cover; }
   .kumo-spread__notes { width: min(100%, 46ch); }
   .kumo-spread__notes .kumo-spread__credit { margin: 1.15rem 0 .4rem; font-size: .9rem; }
   .kumo-spread .editorial-link span { text-decoration: underline; text-underline-offset: .23em; }
   @media (max-width: 760px) {
     .kumo-spread { grid-template-columns: 1fr; }
     .kumo-spread__dessert { width: min(64%, 310px); }
-    .kumo-spread__porcelain { height: auto; }
+    .kumo-spread__porcelain { order: 0; height: auto; }
   }
 </style>
