@@ -30,14 +30,14 @@ const collections = [
 ---
 <div class="sd-home">
   <section class="moment">
-    <div class="moment__art">
-      <img class="moment__photo" src={img+"austern.webp"} width="867" height="1115" fetchpriority="high"
-        alt={de ? "Eine Auster wird über einem weißen Porzellanteller mit Austern und Zitrone beträufelt." : "Lemon is squeezed over an oyster above a white porcelain plate of oysters."} />
-      <h1><img src={img+"shape-the-moment-framed.png"} width="2003" height="474" alt="Shape the moment." /></h1>
-    </div>
-    <div class="moment__intro">
-      <p>{de ? "Porzellan für Restaurants und Hotels mit eigener Handschrift." : "Porcelain for restaurants and hotels with a signature of their own."}</p>
-      <a class="editorial-link" href="#kollektionen"><span>{de ? "Kollektionen entdecken" : "Explore the collections"}</span> <i aria-hidden="true">↓</i></a>
+    <img class="moment__photo" src={img+"austern.webp"} width="867" height="1115" fetchpriority="high"
+      alt={de ? "Austern und Zitronenspalten auf einem weißen Porzellanteller." : "Oysters and lemon wedges on a white porcelain plate."} />
+    <div class="moment__content">
+      <h1><img src={img+"shape-the-moment.png"} width="2003" height="474" alt="Shape the moment." /></h1>
+      <div class="moment__intro">
+        <p>{de ? "Porzellan für Restaurants und Hotels mit eigener Handschrift." : "Porcelain for restaurants and hotels with a signature of their own."}</p>
+        <a class="editorial-link" href="#kollektionen"><span>{de ? "Kollektionen entdecken" : "Explore the collections"}</span> <i aria-hidden="true">↓</i></a>
+      </div>
     </div>
   </section>
 
@@ -98,18 +98,3 @@ const collections = [
     <a class="editorial-link" href="mailto:schoenwald@schoenwald.com"><span>{de ? "Kontakt aufnehmen" : "Get in touch"}</span> <i aria-hidden="true">↗</i></a>
   </section>
 </div>
-
-<script>
-  const hero = document.querySelector<HTMLElement>(".moment");
-  const header = document.querySelector<HTMLElement>(".sd-header");
-  const banner = document.getElementById("cookie-banner");
-  if (hero && header && banner) {
-    const fitArtwork = () => {
-      hero.style.setProperty("--moment-ui-height", (header.offsetHeight + banner.offsetHeight) + "px");
-    };
-    fitArtwork();
-    const observer = new ResizeObserver(fitArtwork);
-    observer.observe(header);
-    observer.observe(banner);
-  }
-</script>
