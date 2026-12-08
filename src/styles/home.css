@@ -67,19 +67,12 @@
 @media (min-width: 1041px) {
   .moment {
     grid-template-columns: min(54%, 1800px) minmax(0, 1fr);
-    background: var(--sd-paper);
+    min-height: clamp(420px, min(51vw, calc(100svh - 82px)), 830px);
   }
   .moment__photo {
     grid-area: 1 / 1 / 2 / 2;
-    inset: 10%;
-    width: 80%;
-    height: 80%;
   }
-  .moment::after {
-    grid-area: 1 / 2 / 2 / 3;
-    inset: 10% 0;
-    background: var(--sd-ink);
-  }
+  .moment::after { content: none; }
   .moment__content {
     grid-area: 1 / 2;
     justify-content: center;
