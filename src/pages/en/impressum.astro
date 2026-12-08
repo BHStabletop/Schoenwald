@@ -1,0 +1,71 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { useTranslations, type Lang } from "../../i18n/ui";
+
+const lang: Lang = "en";
+const t = useTranslations(lang);
+---
+
+<Layout title={`${t("impressum.title")} | Schönwald`} description="Legal notice for SCHÖNWALD, a brand of BHS tabletop AG.">
+  <section class="pg-section">
+    <div class="pg-prose">
+      <p class="pg-eyebrow">{t("impressum.eyebrow")}</p>
+      <h1>{t("impressum.title")}</h1>
+
+      <h2>Information pursuant to § 5 TMG (German Telemedia Act)</h2>
+      <p>
+        SCHÖNWALD is a brand of BHS tabletop AG. The party responsible for the content of this website is:
+      </p>
+      <p>
+        <strong>BHS tabletop AG</strong><br />
+        Ludwigsmühle 1<br />
+        95100 Selb<br />
+        Germany
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Phone: +49 9287 73-0<br />
+        Website: <a href="https://www.bhs-tabletop.de" target="_blank" rel="noopener noreferrer">www.bhs-tabletop.de</a><br />
+        Email: <a href="mailto:info@bhs-tabletop.de">info@bhs-tabletop.de</a>
+      </p>
+
+      <h2>Commercial register</h2>
+      <p>
+        Commercial register no. HRB 6212, Register court Hof<br />
+        VAT ID: DE 311 338 027
+      </p>
+
+      <h2>Authorized representatives</h2>
+      <p>
+        Chairman of the Supervisory Board: Christoph Auer<br />
+        Executive Board: Jens Becker (Chairman), Ali Tolu
+      </p>
+      <p>
+        BHS tabletop AG is a portfolio company of the Serafin Group
+        (<a href="https://www.serafin-gruppe.de" target="_blank" rel="noopener noreferrer">www.serafin-gruppe.de</a>).
+      </p>
+
+      <h2>Disclaimer</h2>
+      <p>
+        BHS tabletop AG makes every effort to provide accurate and complete information on this website, but
+        accepts no liability or guarantee for the timeliness, accuracy, or completeness of the information
+        provided. This also applies to any links to other websites that this website refers to directly or
+        indirectly.
+      </p>
+      <p>
+        Liability claims against BHS tabletop AG relating to direct or indirect damages arising from or in
+        connection with information provided on this website are excluded, unless BHS tabletop AG is proven to
+        have acted with intent or gross negligence.
+      </p>
+
+      <h2>Copyright</h2>
+      <p>
+        The content and structure of this website are protected by copyright. Reproduction, distribution,
+        publication, modification, or other use of content and structural elements — in particular text, images,
+        graphics, and design elements — requires the prior written consent of BHS tabletop AG, insofar as these
+        are protectable under German law. Violations may be prosecuted under civil and criminal law.
+      </p>
+    </div>
+  </section>
+</Layout>

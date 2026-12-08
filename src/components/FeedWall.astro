@@ -1,0 +1,180 @@
+---
+import { getLangFromUrl, useTranslations } from "../i18n/ui";
+
+/**
+ * Versetztes Kachelraster (Figma „Made to be seen“). Füllt sich aus /api/instagram, sonst bleiben neutrale Flächen.
+ * Gibt es mehr Posts als Kacheln, blättern die Pfeile karussellartig durch weitere Beiträge (Endlosschleife).
+ */
+const rows = [4, 5];
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<div class="pg-feed" data-feed>
+  <div class="pg-wall" data-feed-wall>
+    {
+      rows.map((count, r) => (
+        <div class:list={["pg-wall__row", `pg-wall__row--${r}`]}>
+          {Array.from({ length: count }, () => (
+            <a class="pg-wall__tile" tabindex="-1" aria-hidden="true" />
+          ))}
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="pg-feed__controls" data-feed-controls hidden>
+    <button type="button" data-prev aria-label={t("feed.prev")}>
+      <svg width="12" height="19" viewBox="0 0 12 19" aria-hidden="true"><path d="M10 2 3 9.5 10 17" fill="none" stroke="currentColor" stroke-width="3"></path></svg>
+    </button>
+    <button type="button" data-next aria-label={t("feed.next")}>
+      <svg width="12" height="19" viewBox="0 0 12 19" aria-hidden="true"><path d="m2 2 7 7.5L2 17" fill="none" stroke="currentColor" stroke-width="3"></path></svg>
+    </button>
+  </div>
+</div>
+
+<style>
+  .pg-feed {
+    position: relative;
+  }
+  .pg-wall {
+    --tile: clamp(120px, 15.3vw, 220px);
+    --gap: 20px;
+    display: grid;
+    gap: 23px;
+    overflow: hidden;
+  }
+  .pg-wall__row {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--gap);
+  }
+  .pg-wall__row--1 {
+    margin-right: calc(var(--tile) * -0.5);
+  }
+  .pg-wall__tile {
+    flex: none;
+    width: var(--tile);
+    aspect-ratio: 220 / 245;
+    background: var(--color-placeholder) center / cover no-repeat;
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s ease;
+  }
+  .pg-wall__tile[href]:hover {
+    filter: brightness(1.1);
+  }
+  .pg-wall__tile.is-out {
+    opacity: 0;
+    transform: translateX(var(--shift, -24px));
+  }
+
+  .pg-feed__controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    margin-top: 24px;
+    padding-right: 6px;
+  }
+  .pg-feed__controls[hidden] {
+    display: none;
+  }
+  .pg-feed__controls button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin: -6px;
+    background: none;
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+  }
+  .pg-feed__controls button:hover {
+    color: var(--color-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pg-wall__tile.is-out {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  type Post = { mediaUrl?: string; permalink: string; caption?: string };
+
+  const feed = document.querySelector<HTMLElement>("[data-feed]");
+  const tiles = feed ? [...feed.querySelectorAll<HTMLAnchorElement>(".pg-wall__tile")] : [];
+  const controls = feed?.querySelector<HTMLElement>("[data-feed-controls]");
+
+  const fill = (posts: Post[], start: number) => {
+    tiles.forEach((tile, i) => {
+      const post = posts[(start + i) % posts.length];
+      if (!post || (posts.length < tiles.length && i >= posts.length)) return;
+      tile.href = post.permalink;
+      tile.target = "_blank";
+      tile.rel = "noopener noreferrer";
+      tile.removeAttribute("tabindex");
+      tile.removeAttribute("aria-hidden");
+      tile.setAttribute("aria-label", post.caption?.slice(0, 120) || "Instagram");
+      tile.style.backgroundImage = `url("${post.mediaUrl}")`;
+    });
+  };
+
+  const preload = (posts: Post[], start: number) =>
+    Promise.all(
+      tiles.map(
+        (_, i) =>
+          new Promise<void>((resolve) => {
+            const img = new Image();
+            img.onload = img.onerror = () => resolve();
+            img.src = posts[(start + i) % posts.length].mediaUrl!;
+          }),
+      ),
+    );
+
+  if (feed && tiles.length) {
+    fetch("/api/instagram")
+      .then((r) => (r.ok ? r.json() : { posts: [] }))
+      .then((data: { posts?: Post[] }) => {
+        const posts = (data.posts ?? []).filter((p) => p.mediaUrl);
+        if (!posts.length) return;
+
+        let start = 0;
+        fill(posts, start);
+        if (posts.length <= tiles.length || !controls) return;
+
+        controls.hidden = false;
+        let busy = false;
+        const go = async (dir: 1 | -1) => {
+          if (busy) return;
+          busy = true;
+          const n = posts.length;
+          const next = (((start + dir * tiles.length) % n) + n) % n;
+          const ready = preload(posts, next);
+
+          feed.style.setProperty("--shift", dir > 0 ? "-24px" : "24px");
+          tiles.forEach((tile, i) => {
+            tile.style.transitionDelay = `${i * 30}ms`;
+            tile.classList.add("is-out");
+          });
+          await Promise.all([ready, new Promise((r) => setTimeout(r, 350 + tiles.length * 30))]);
+
+          start = next;
+          fill(posts, start);
+          feed.style.setProperty("--shift", dir > 0 ? "24px" : "-24px");
+          tiles.forEach((tile) => {
+            tile.style.transition = "none";
+            tile.getBoundingClientRect();
+            tile.style.transition = "";
+            tile.classList.remove("is-out");
+          });
+          setTimeout(() => (busy = false), 350 + tiles.length * 30);
+        };
+
+        controls.querySelector("[data-prev]")?.addEventListener("click", () => go(-1));
+        controls.querySelector("[data-next]")?.addEventListener("click", () => go(1));
+      })
+      .catch(() => {});
+  }
+</script>

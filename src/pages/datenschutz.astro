@@ -1,0 +1,149 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { useTranslations, type Lang } from "../i18n/ui";
+
+const lang: Lang = "de";
+const t = useTranslations(lang);
+---
+
+<Layout title={`${t("datenschutz.title")} | Schönwald`} description="Datenschutzerklärung von SCHÖNWALD, einer Marke der BHS tabletop AG.">
+  <section class="pg-section">
+    <div class="pg-prose">
+      <p class="pg-eyebrow">{t("datenschutz.eyebrow")}</p>
+      <h1>{t("datenschutz.title")}</h1>
+
+      <p>
+        Wir freuen uns über Ihr Interesse an SCHÖNWALD. Der Schutz Ihrer personenbezogenen Daten ist uns
+        wichtig. Diese Website kann grundsätzlich ohne Angabe personenbezogener Daten genutzt werden. Soweit auf
+        dieser Seite personenbezogene Daten verarbeitet werden, geschieht dies im Einklang mit der
+        Datenschutz-Grundverordnung (DSGVO) und den geltenden deutschen Datenschutzbestimmungen.
+      </p>
+
+      <h2>1. Verantwortlicher</h2>
+      <p>
+        Verantwortlicher im Sinne der DSGVO ist:
+      </p>
+      <p>
+        <strong>BHS tabletop AG</strong><br />
+        Ludwigsmühle 1<br />
+        95100 Selb<br />
+        Deutschland<br />
+        Tel.: +49 9287 73-0<br />
+        E-Mail: <a href="mailto:kontakt@bhs-tabletop.de">kontakt@bhs-tabletop.de</a>
+      </p>
+
+      <h2>2. Datenschutzbeauftragter</h2>
+      <p>
+        Sie erreichen unseren betrieblichen Datenschutzbeauftragten unter:<br />
+        BHS tabletop AG, betrieblicher Datenschutzbeauftragter, Ludwigsmühle 1, 95100 Selb, Deutschland<br />
+        E-Mail: <a href="mailto:datenschutzbeauftragter@bhs-tabletop.de">datenschutzbeauftragter@bhs-tabletop.de</a>
+      </p>
+
+      <h2>3. Server-Logfiles</h2>
+      <p>
+        Bei jedem Aufruf dieser Website erfasst unser Hosting-Provider automatisch allgemeine Daten und
+        Informationen (z. B. Browsertyp, verwendetes Betriebssystem, Referrer-URL, aufgerufene Unterseiten,
+        Datum und Uhrzeit des Zugriffs sowie eine gekürzte IP-Adresse). Diese Daten dienen der technisch
+        fehlerfreien Auslieferung und Sicherheit der Website und lassen keine Rückschlüsse auf Ihre Person zu.
+      </p>
+
+      <h2>4. Cookies</h2>
+      <p>
+        Diese Website verwendet Cookies. Technisch notwendige Cookies sind für den Betrieb der Website
+        erforderlich und werden ohne gesonderte Einwilligung gesetzt. Darüber hinaus setzen wir — nur mit Ihrer
+        Einwilligung — Statistik-Cookies ein, um die Nutzung der Website zu analysieren, und binden
+        YouTube-Videos ein (siehe Ziffer 6). Ihre Auswahl können Sie
+        jederzeit über den Cookie-Banner am unteren Bildschirmrand oder über den Link „Cookie-Einstellungen" im
+        Footer dieser Website anpassen bzw. widerrufen.
+      </p>
+
+      <h2>5. Google Analytics über Google Tag Manager</h2>
+      <p>
+        Sofern Sie eingewilligt haben, binden wir über Google Tag Manager den Webanalysedienst Google Analytics
+        der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland („Google") ein. Google
+        Analytics verwendet Cookies bzw. vergleichbare Technologien, die eine Analyse der Nutzung dieser Website
+        ermöglichen (z. B. aufgerufene Seiten, Verweildauer, ungefährer Standort, technische Geräteinformationen).
+      </p>
+      <p>
+        Diese Verarbeitung erfolgt ausschließlich auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO),
+        die Sie über den Cookie-Banner erteilen. Vor Ihrer Zustimmung wird kein Analytics-Cookie gesetzt und
+        keine Nutzungsdaten an Google übertragen — technisch ist dies über den sogenannten „Google Consent Mode"
+        umgesetzt, der die Datenerhebung bis zu Ihrer Zustimmung blockiert. Sie können Ihre Einwilligung
+        jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie über den Footer-Link
+        „Cookie-Einstellungen" die Auswahl „Nur notwendige" treffen.
+      </p>
+      <p>
+        Im Rahmen dieser Verarbeitung können personenbezogene Daten auch an Server von Google LLC in den USA
+        übertragen werden. Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert; ergänzend hat
+        sich Google zur Einhaltung der EU-Standardvertragsklauseln verpflichtet, die ein angemessenes
+        Datenschutzniveau als Garantie im Sinne von Art. 46 DSGVO sicherstellen.
+      </p>
+      <p>
+        Weitere Informationen zu Google Analytics und zum Datenschutz bei Google finden Sie unter
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.
+      </p>
+
+      <h2>6. YouTube-Videos</h2>
+      <p>
+        Auf dieser Website binden wir Videos der Plattform YouTube ein. Anbieter ist die Google Ireland Limited,
+        Gordon House, Barrow Street, Dublin 4, Irland („Google"). Wir nutzen dabei den erweiterten
+        Datenschutzmodus (youtube-nocookie.com).
+      </p>
+      <p>
+        Das Video wird erst geladen, nachdem Sie über den Cookie-Banner eingewilligt haben. Vorher wird keine
+        Verbindung zu YouTube hergestellt; an der Stelle des Videos erscheint lediglich ein Hinweis. Erst mit dem
+        Laden des Videos werden Daten an Google übertragen, insbesondere Ihre IP-Adresse, Informationen zu Ihrem
+        Browser und Endgerät sowie die aufgerufene Seite. YouTube kann dabei Cookies oder vergleichbare
+        Technologien (z. B. Local Storage) auf Ihrem Endgerät speichern bzw. auslesen. Spielen Sie das Video ab,
+        kann YouTube zusätzlich Informationen über Ihr Nutzungsverhalten erfassen; sind Sie bei Ihrem
+        Google-Konto angemeldet, kann dies Ihrem Konto zugeordnet werden.
+      </p>
+      <p>
+        Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Sie können Ihre
+        Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie über den Footer-Link
+        „Cookie-Einstellungen" die Auswahl „Nur notwendige" treffen; das Video wird dann nicht mehr geladen.
+      </p>
+      <p>
+        Dabei können personenbezogene Daten auch an Server von Google LLC in den USA übertragen werden. Google LLC
+        ist unter dem EU-US Data Privacy Framework zertifiziert; ergänzend gelten die EU-Standardvertragsklauseln
+        (Art. 46 DSGVO). Weitere Informationen finden Sie in der Datenschutzerklärung von Google unter
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.
+      </p>
+
+      <h2>7. Kontaktaufnahme</h2>
+      <p>
+        Wenn Sie uns per E-Mail kontaktieren, werden die von Ihnen mitgeteilten Daten (z. B. Name, E-Mail-Adresse,
+        Nachrichtentext) ausschließlich zur Bearbeitung Ihrer Anfrage gespeichert und nicht ohne Ihre Einwilligung
+        an Dritte weitergegeben.
+      </p>
+
+      <h2>8. Ihre Rechte</h2>
+      <p>Als betroffene Person haben Sie im Rahmen der DSGVO insbesondere folgende Rechte:</p>
+      <ul>
+        <li>Recht auf Auskunft über Ihre gespeicherten personenbezogenen Daten (Art. 15 DSGVO)</li>
+        <li>Recht auf Berichtigung unrichtiger Daten (Art. 16 DSGVO)</li>
+        <li>Recht auf Löschung („Recht auf Vergessenwerden", Art. 17 DSGVO)</li>
+        <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+        <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
+        <li>Widerspruchsrecht gegen die Verarbeitung (Art. 21 DSGVO)</li>
+        <li>Recht auf Widerruf einer erteilten Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)</li>
+        <li>Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO)</li>
+      </ul>
+      <p>
+        Zur Ausübung dieser Rechte wenden Sie sich bitte an unseren Datenschutzbeauftragten (siehe Ziffer 2).
+      </p>
+
+      <h2>9. Datensicherheit</h2>
+      <p>
+        Diese Website nutzt aus Sicherheitsgründen eine SSL/TLS-Verschlüsselung für die Übertragung vertraulicher
+        Inhalte. Eine verschlüsselte Verbindung erkennen Sie am „https://" in der Adresszeile Ihres Browsers.
+      </p>
+
+      <h2>10. Änderungen dieser Datenschutzerklärung</h2>
+      <p>
+        Wir passen diese Datenschutzerklärung an, sobald sich die rechtlichen Rahmenbedingungen oder die
+        Funktionen dieser Website ändern. Es gilt jeweils die aktuell auf dieser Seite veröffentlichte Fassung.
+      </p>
+    </div>
+  </section>
+</Layout>

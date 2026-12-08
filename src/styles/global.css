@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   SCHÖNWALD design tokens – PLATZHALTER bis zum Figma-Design
+   --------------------------------------------------------------------------- */
+
+/* PLATZHALTER: Hausschriften von SCHÖNWALD folgen mit dem Design (Dateien nach /public/fonts, @font-face hier). */
+
+:root {
+  --color-ground: #000000;
+  --color-surface: #141414;
+  --color-text: #ffffff;
+  --color-text-muted: rgba(255, 255, 255, 0.72);
+  --color-accent: #1f4e79; /* PLATZHALTER */
+  --color-accent-contrast: #ffffff;
+  --color-rule: rgba(255, 255, 255, 0.45);
+  --color-placeholder: #d9d9d9;
+
+  --font-sans-stack:
+    "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-display-stack: Georgia, "Times New Roman", serif;
+
+  /* Figma-Raster 1440px: Inhalt beginnt bei 250px, rechte Kante bei 1190px */
+  --page-max: 1440px;
+  --content-inset: clamp(20px, 17.36vw, 250px);
+  --section-gap: clamp(96px, 14vw, 200px);
+
+  --radius-pill: 100px;
+  --button-height: 53px;
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+}
+
+@theme {
+  --font-sans: var(--font-sans-stack);
+  --font-display: var(--font-display-stack);
+}
+
+html,
+body {
+  background-color: var(--color-ground);
+  color: var(--color-text);
+  font-family: var(--font-sans-stack);
+}
+
+body {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display-stack);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+  transition:
+    color var(--dur-fast) var(--ease-soft),
+    opacity var(--dur-fast) var(--ease-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Section wrapper — eine Sektion je Figma-Block */
+.pg-section {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding-block: calc(var(--section-gap) / 2);
+}
+
+/* Fließtext-Spalte (Figma: 625px, 20/28) */
+.pg-lead {
+  max-width: 625px;
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Orange Pill-Button (Figma: 53px hoch, 20px Bold) */
+.pg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  height: var(--button-height);
+  padding: 0 32px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans-stack);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  transition:
+    filter var(--dur-fast) var(--ease-soft),
+    transform var(--dur-fast) var(--ease-soft);
+}
+.pg-btn:hover {
+  filter: brightness(1.08);
+}
+.pg-btn:active {
+  transform: scale(0.985);
+}
+.pg-btn--dark {
+  background: var(--color-ground);
+}
+
+/* Versal-Label für Kollektions- und Serienname (Figma: 22px Bold, +1.1px) */
+.pg-label {
+  font-weight: 700;
+  font-size: clamp(1rem, 0.7rem + 0.9vw, 1.375rem);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.27;
+  margin: 0;
+}
+
+/* Legal pages */
+.pg-prose {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+  line-height: 1.6;
+  font-size: 1.0625rem;
+  color: var(--color-text-muted);
+}
+.pg-prose h1 {
+  color: var(--color-accent);
+  font-size: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+  line-height: 1.05;
+  margin: 0 0 0.8em;
+}
+.pg-prose h2 {
+  color: var(--color-text);
+  font-size: 1.5rem;
+  margin: 2em 0 0.5em;
+}
+.pg-prose p {
+  margin: 0 0 1em;
+}
+.pg-prose a {
+  color: var(--color-accent);
+}
+.pg-prose ul {
+  margin: 0 0 1em;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.pg-prose li {
+  margin-top: 0.35rem;
+}
+.pg-prose strong {
+  color: var(--color-text);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

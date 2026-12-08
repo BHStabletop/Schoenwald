@@ -1,0 +1,139 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { useTranslations, type Lang } from "../../i18n/ui";
+
+const lang: Lang = "en";
+const t = useTranslations(lang);
+---
+
+<Layout title={`${t("datenschutz.title")} | Schönwald`} description="Privacy policy for SCHÖNWALD, a brand of BHS tabletop AG.">
+  <section class="pg-section">
+    <div class="pg-prose">
+      <p class="pg-eyebrow">{t("datenschutz.eyebrow")}</p>
+      <h1>{t("datenschutz.title")}</h1>
+
+      <p>
+        Thank you for your interest in SCHÖNWALD. Protecting your personal data is important to us. This
+        website can generally be used without providing personal data. Where personal data is processed on this
+        site, this is done in accordance with the General Data Protection Regulation (GDPR) and applicable
+        German data protection law.
+      </p>
+
+      <h2>1. Controller</h2>
+      <p>The controller within the meaning of the GDPR is:</p>
+      <p>
+        <strong>BHS tabletop AG</strong><br />
+        Ludwigsmühle 1<br />
+        95100 Selb<br />
+        Germany<br />
+        Phone: +49 9287 73-0<br />
+        Email: <a href="mailto:kontakt@bhs-tabletop.de">kontakt@bhs-tabletop.de</a>
+      </p>
+
+      <h2>2. Data Protection Officer</h2>
+      <p>
+        You can reach our data protection officer at:<br />
+        BHS tabletop AG, Data Protection Officer, Ludwigsmühle 1, 95100 Selb, Germany<br />
+        Email: <a href="mailto:datenschutzbeauftragter@bhs-tabletop.de">datenschutzbeauftragter@bhs-tabletop.de</a>
+      </p>
+
+      <h2>3. Server log files</h2>
+      <p>
+        Each time this website is accessed, our hosting provider automatically collects general data and
+        information (e.g. browser type, operating system, referrer URL, pages visited, date and time of access,
+        and a shortened IP address). This data is used to ensure the technically error-free delivery and
+        security of the website and does not allow conclusions to be drawn about your identity.
+      </p>
+
+      <h2>4. Cookies</h2>
+      <p>
+        This website uses cookies. Strictly necessary cookies are required for the website to function and are
+        set without separate consent. In addition, we use — only with your consent — statistics cookies to
+        analyze how the website is used, and embed YouTube videos (see section 6). You can change or withdraw your choice at any time via the cookie
+        banner at the bottom of the screen, or via the "Cookie settings" link in the footer of this website.
+      </p>
+
+      <h2>5. Google Analytics via Google Tag Manager</h2>
+      <p>
+        If you have given your consent, we use Google Tag Manager to embed the web analytics service Google
+        Analytics, provided by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland ("Google").
+        Google Analytics uses cookies or comparable technologies that enable an analysis of how you use this
+        website (e.g. pages visited, time spent, approximate location, technical device information).
+      </p>
+      <p>
+        This processing takes place exclusively on the basis of your consent (Art. 6(1)(a) GDPR), which you give
+        via the cookie banner. No analytics cookie is set and no usage data is transmitted to Google before you
+        consent — this is technically enforced via "Google Consent Mode", which blocks data collection until you
+        grant consent. You can withdraw your consent at any time with effect for the future by selecting
+        "Necessary only" via the "Cookie settings" link in the footer.
+      </p>
+      <p>
+        As part of this processing, personal data may also be transferred to servers of Google LLC in the USA.
+        Google LLC is certified under the EU-US Data Privacy Framework; in addition, Google has committed to the
+        EU Standard Contractual Clauses, which ensure an adequate level of data protection as a safeguard within
+        the meaning of Art. 46 GDPR.
+      </p>
+      <p>
+        For more information on Google Analytics and data protection at Google, please visit
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.
+      </p>
+
+      <h2>6. YouTube videos</h2>
+      <p>
+        This website embeds videos from the YouTube platform, provided by Google Ireland Limited, Gordon House,
+        Barrow Street, Dublin 4, Ireland ("Google"). We use YouTube's privacy-enhanced mode (youtube-nocookie.com).
+      </p>
+      <p>
+        The video is only loaded after you have given your consent via the cookie banner. Until then, no
+        connection to YouTube is established; only a notice is shown in place of the video. Only when the video
+        is loaded is data transferred to Google, in particular your IP address, information about your browser
+        and device, and the page visited. YouTube may store or read cookies or similar technologies (e.g. local
+        storage) on your device. If you play the video, YouTube may also collect information about your viewing
+        behaviour; if you are logged in to your Google account, this may be linked to your account.
+      </p>
+      <p>
+        The legal basis is your consent (Art. 6(1)(a) GDPR and Section 25(1) of the German TDDDG). You can withdraw
+        your consent at any time with effect for the future by selecting "Necessary only" via the "Cookie
+        settings" link in the footer; the video will then no longer be loaded.
+      </p>
+      <p>
+        Personal data may also be transferred to servers of Google LLC in the USA. Google LLC is certified under
+        the EU-US Data Privacy Framework; in addition, the EU Standard Contractual Clauses apply (Art. 46 GDPR).
+        For more information, please see Google's privacy policy at
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.
+      </p>
+
+      <h2>7. Contacting us</h2>
+      <p>
+        If you contact us by email, the data you provide (e.g. name, email address, message) will be stored
+        exclusively to process your inquiry and will not be shared with third parties without your consent.
+      </p>
+
+      <h2>8. Your rights</h2>
+      <p>As a data subject, you have the following rights under the GDPR, in particular:</p>
+      <ul>
+        <li>Right of access to your stored personal data (Art. 15 GDPR)</li>
+        <li>Right to rectification of inaccurate data (Art. 16 GDPR)</li>
+        <li>Right to erasure ("right to be forgotten", Art. 17 GDPR)</li>
+        <li>Right to restriction of processing (Art. 18 GDPR)</li>
+        <li>Right to data portability (Art. 20 GDPR)</li>
+        <li>Right to object to processing (Art. 21 GDPR)</li>
+        <li>Right to withdraw consent already given, with effect for the future (Art. 7(3) GDPR)</li>
+        <li>Right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR)</li>
+      </ul>
+      <p>To exercise these rights, please contact our Data Protection Officer (see section 2).</p>
+
+      <h2>9. Data security</h2>
+      <p>
+        For security reasons, this website uses SSL/TLS encryption to protect the transmission of confidential
+        content. You can recognize an encrypted connection by the "https://" in your browser's address bar.
+      </p>
+
+      <h2>10. Changes to this privacy policy</h2>
+      <p>
+        We will update this privacy policy whenever the legal requirements or the functionality of this website
+        change. The version currently published on this page always applies.
+      </p>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,196 @@
+---
+import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
+import { brand } from "../data/brand";
+import { INSTAGRAM_URL } from "../consts";
+import PageHero from "./PageHero.astro";
+import Split from "./Split.astro";
+import Slider from "./Slider.astro";
+
+const lang = getLangFromUrl(Astro.url);
+---
+
+<PageHero title={brand.hero[lang]} image="/images/marke-hero.jpg" alt={brand.heroAlt[lang]} />
+
+<section class="pg-section pg-brand__intro">
+  <h2>{brand.intro.heading[lang]}</h2>
+  <p class="pg-lead">{brand.intro.body[lang]}</p>
+</section>
+
+<Split heading={brand.material.heading[lang]} bleed>
+  <Slider label={brand.material.heading[lang]}>
+    {
+      brand.material.slides.map((src) => (
+        <img class="pg-brand__slide" src={src} alt={brand.material.slideAlt[lang]} loading="lazy" />
+      ))
+    }
+  </Slider>
+  <p class="pg-lead pg-brand__text">{brand.material.body[lang]}</p>
+</Split>
+
+<Split heading={brand.mix.heading[lang]} side="right" bleed>
+  <img class="pg-brand__mix" src={brand.mix.image} alt={brand.mix.alt[lang]} loading="lazy" />
+  <div class="pg-brand__mixtext">
+    <p class="pg-lead">{brand.mix.body[lang]}</p>
+    <a class="pg-btn" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">{brand.mix.cta[lang]}</a>
+  </div>
+</Split>
+
+{brand.video.youtubeId && (
+<section class="pg-section pg-brand__videosec">
+  {/* DSGVO: Kein iframe im HTML. Das YouTube-Video wird erst nach Cookie-Einwilligung per Script eingefügt
+      und bei Widerruf wieder entfernt – vorher keine Verbindung zu YouTube/Google. */}
+  <div class="pg-brand__video" data-yt-video={brand.video.youtubeId} data-yt-title={brand.video.title[lang]}>
+    <div class="pg-brand__videoconsent" data-yt-placeholder>
+      <h2>{brand.video.heading[lang]}</h2>
+      <p>{brand.video.consentText[lang]}</p>
+      <button type="button" class="pg-btn" data-yt-consent>{brand.video.consentCta[lang]}</button>
+      <a href={getLocalizedPath("/datenschutz", lang)}>{brand.video.privacyLink[lang]}</a>
+    </div>
+  </div>
+</section>
+)}
+
+<style>
+  .pg-brand__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 40px;
+    padding-inline: 20px;
+    padding-top: clamp(64px, 8vw, 120px);
+  }
+  .pg-brand__intro h2 {
+    margin: 0;
+    font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
+    line-height: 1.05;
+  }
+
+  .pg-brand__slide {
+    width: clamp(240px, 26.4vw, 380px);
+    aspect-ratio: 380 / 520;
+    object-fit: cover;
+    background: var(--color-surface);
+  }
+  .pg-brand__text {
+    margin-top: clamp(32px, 4vw, 56px);
+  }
+
+  .pg-brand__mix {
+    width: 100%;
+    aspect-ratio: 1030 / 454;
+    object-fit: cover;
+    background: var(--color-surface);
+  }
+  .pg-brand__mixtext {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+    margin-top: clamp(32px, 4vw, 56px);
+    padding-inline: 20px;
+  }
+  @media (min-width: 821px) {
+    .pg-brand__mixtext {
+      /* Figma: Text ab x=410, Button endet bündig mit dem Bild (x=1030) */
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 40px;
+      padding-left: calc(var(--content-inset) + 160px);
+      padding-right: 0;
+    }
+    .pg-brand__mixtext .pg-btn {
+      flex: none;
+      width: 244px;
+      padding: 0;
+    }
+  }
+
+  .pg-brand__videosec {
+    padding-inline: var(--content-inset);
+  }
+  .pg-brand__video {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 940 / 556;
+    background: var(--color-surface);
+    padding: 20px;
+  }
+  .pg-brand__video h2 {
+    margin: 0;
+    color: var(--color-accent);
+    text-align: center;
+    font-size: clamp(2rem, 1.2rem + 2.6vw, 3.75rem);
+    line-height: 1.05;
+  }
+  .pg-brand__video.has-video {
+    padding: 0;
+    background: #000;
+  }
+  .pg-brand__video :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .pg-brand__videoconsent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 560px;
+    text-align: center;
+  }
+  .pg-brand__videoconsent[hidden] {
+    display: none;
+  }
+  .pg-brand__videoconsent p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+  .pg-brand__videoconsent a {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    text-underline-offset: 3px;
+  }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>("[data-yt-video]");
+  const placeholder = box?.querySelector<HTMLElement>("[data-yt-placeholder]");
+
+  const hasConsent = () => {
+    try {
+      return localStorage.getItem("cookie-consent") === "accepted";
+    } catch {
+      return false;
+    }
+  };
+
+  const sync = () => {
+    if (!box || !placeholder) return;
+    const iframe = box.querySelector("iframe");
+    if (hasConsent() && !iframe) {
+      const el = document.createElement("iframe");
+      el.src = `https://www.youtube-nocookie.com/embed/${box.dataset.ytVideo}?rel=0`;
+      el.title = box.dataset.ytTitle || "YouTube";
+      el.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      el.referrerPolicy = "strict-origin-when-cross-origin";
+      el.allowFullscreen = true;
+      box.append(el);
+      box.classList.add("has-video");
+      placeholder.hidden = true;
+    } else if (!hasConsent() && iframe) {
+      // Einwilligung widerrufen: Video sofort entfernen
+      iframe.remove();
+      box.classList.remove("has-video");
+      placeholder.hidden = false;
+    }
+  };
+
+  box?.querySelector("[data-yt-consent]")?.addEventListener("click", () => {
+    window.dispatchEvent(new Event("cookie-consent:open"));
+  });
+  window.addEventListener("cookie-consent-updated", sync);
+  sync();
+</script>
