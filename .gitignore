@@ -25,3 +25,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# local node_modules may be a symlink
+node_modules
+# Claude worktrees
+.claude/worktrees/
