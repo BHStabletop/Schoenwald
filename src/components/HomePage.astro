@@ -1,4 +1,7 @@
 ---
+import Slider from "./Slider.astro";
+import ReferenceStories from "./ReferenceStories.astro";
+import { catalogue } from "../data/catalogue";
 import DisplayTitle from "./DisplayTitle.astro";
 import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
 import { INSTAGRAM_URL } from "../consts";
@@ -10,19 +13,25 @@ const de = lang === "de";
 const path = (value: string) => getLocalizedPath(value,lang);
 const base = path("/kollektionen/");
 const img = "/images/editorial/";
-const collections = [
-  { name: "KUMO", slug: "kumo", width: 728,
+const featured = [
+  { name: "KUMO", slug: "kumo",
     line: de ? "Sanft gerundet. Feines Noble China." : "Soft curves in fine Noble China." },
-  { name: "DELIGHT VIBES", slug: "delight-vibes", width: 728,
+  { name: "DELIGHT VIBES", slug: "delight-vibes",
     line: de ? "Feine Relieflinien fangen das Licht." : "Fine lines in relief catch the light." },
-  { name: "ALLURE", slug: "allure", width: 729,
+  { name: "ALLURE", slug: "allure",
     line: de ? "Facetten in warmem BoneWhite." : "Faceted edges in warm BoneWhite." },
+];
+const collections = [
+  ...featured,
+  ...catalogue
+    .filter(item => item.section !== "decor" && !featured.some(card => card.slug === item.slug))
+    .map(item => ({ name: item.name, slug: item.slug, line: item.lead[lang] })),
 ];
 ---
 <div class="sd-home">
   <section class="moment">
     <img class="moment__photo" src={img+"austern.webp"} width="867" height="1115" fetchpriority="high"
-      alt={de ? "Eine Hand presst Zitrone über eine frisch geöffnete Auster." : "A hand squeezes lemon over a freshly opened oyster."} />
+      alt={de ? "Austern und Zitronenspalten auf einem weißen Porzellanteller." : "Oysters and lemon wedges on a white porcelain plate."} />
     <div class="moment__content">
       <h1><img src={img+"shape-the-moment.png"} width="2003" height="474" alt="Shape the moment." /></h1>
       <div class="moment__intro">
@@ -34,16 +43,18 @@ const collections = [
 
   <section id="kollektionen" class="selection">
     <header class="table-story">
-      <a class="table-story__link" href={base}>{de ? "Alle Kollektionen" : "All collections"}</a>
       <DisplayTitle lead={de ? "Noch vor dem" : "Before the"} stacked>{de ? "ersten Gang" : "first course"}</DisplayTitle>
       <p>{de ? "Am Rand eines Tellers fängt sich das Licht. Daneben ein Glas, eine gefaltete Serviette. Schon das erste Gedeck erzählt vom Haus." : "A plate catches the light. Beside it sit a glass and a folded napkin. These first details tell guests something about the house."}</p>
     </header>
-    <div class="collection-grid">
+    <Slider variant="collections" label={de ? "Kollektionen" : "Collections"}>
       {collections.map(c => <a class="collection" href={base+c.slug+"/"}>
-        <div class="collection__photo"><img src={img+c.slug+".webp"} alt="" width={c.width} height="850" loading="lazy" /></div>
+        <div class="collection__photo"><img src={img+c.slug+".webp"} alt="" width="728" height="850" loading="lazy" /></div>
         <div class="collection__title"><h3>{c.name}</h3><span aria-hidden="true">↗</span></div>
         <p>{c.line}</p>
       </a>)}
+    </Slider>
+    <div class="selection__action">
+      <a class="pg-btn" href={base}>{de ? "Alle Kollektionen" : "All collections"}</a>
     </div>
   </section>
 
@@ -65,6 +76,8 @@ const collections = [
       <a class="editorial-link" href={path("/designer/")}><span>{de ? "Die Designer kennenlernen" : "Meet the designers"}</span> <i aria-hidden="true">↗</i></a>
     </div>
   </section>
+
+  <ReferenceStories />
 
   <section class="origins">
     <img src={img+"brennofen.webp"} width="1400" height="930" loading="lazy"

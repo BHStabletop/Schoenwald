@@ -1,0 +1,141 @@
+---
+import { getLangFromUrl } from "../i18n/ui";
+import Slider from "./Slider.astro";
+
+const de = getLangFromUrl(Astro.url) === "de";
+const title = de ? "Referenzen" : "References";
+const imagePath = (name: string) => `/images/editorial/reference-${name}.webp`;
+const houses = [
+  {
+    name: "Pater Noster",
+    place: de ? "Hamneskär, Schweden" : "Hamneskär, Sweden",
+    copy: de
+      ? "Im Wasser vor dem Leuchtturm von Hamneskär wächst Seetang. Seine feinen Zweige finden sich auf den Tellern der Kollektion CREATE wieder."
+      : "Kelp grows in the waters around Hamneskär. At the island’s lighthouse hotel, delicate fronds trace the rims of the CREATE plates.",
+    image: "pater-noster",
+    mobileImage: "pater-noster-mobile",
+    alt: de ? "Eine ovale CREATE-Platte mit Inseldekor auf dem Granit vor dem roten Leuchtturm." : "An oval CREATE platter with the island’s bespoke decoration on a rock below the red lighthouse.",
+    credit: "BHS tabletop",
+    href: de ? "https://www.bhs-tabletop.com/de-de/blog/artikel/pater-noster-eine-leuchtturmgeschichte-auf-create/" : "https://www.bhs-tabletop.com/en-en/blog/post/pater-noster-a-lighthouse-story-on-create/",
+    link: de ? "Die Geschichte lesen" : "Read the story",
+  },
+  {
+    name: "Sommerro",
+    place: de ? "Oslo, Norwegen" : "Oslo, Norway",
+    copy: de
+      ? "Zum Frühstück im Sommerro kommen Eier, Speck und frische Kräuter auf den Tisch. Feine Linien laufen wie Sonnenstrahlen über den Rand der Teller."
+      : "Eggs, bacon and fresh herbs arrive at the breakfast table at Sommerro. Fine lines fan out like sunbeams around the rims of the plates.",
+    room: "sommerro-room", image: "sommerro-table",
+    alt: de ? "Frühstücksteller mit strahlenförmigem Randdekor im Sommerro." : "Breakfast at Sommerro on plates with a sunburst pattern around the rim.",
+    credit: "Sommerro, © Haakon Maeland", roomCredit: "© Francisco Nogueira",
+    href: "https://www.sommerrohouse.com/en/", link: de ? "Zum Sommerro" : "Visit Sommerro",
+  },
+  {
+    name: "House of Borski",
+    place: de ? "Overveen, Niederlande" : "Overveen, Netherlands",
+    copy: de
+      ? "Auf grünem Marmor steht ein Dessertteller mit feinem Goldrand. Wer genau hinsieht, entdeckt den Namen des Hauses auf dem Porzellan."
+      : "A dessert plate with a fine gold rim rests on green marble. Look closely and you’ll find the Borski name on the porcelain.",
+    image: "borski-table",
+    alt: de ? "Ein Dessert mit Erdbeeren auf einem weiß-goldenen Borski-Teller, dahinter eine Messinglampe." : "A dessert with strawberries on a gold-rimmed Borski plate beside a brass lamp.",
+    credit: "House of Borski, © Zoe Giroldi",
+    href: "https://houseofborski.com/", link: de ? "Zum House of Borski" : "Visit House of Borski",
+  },
+  {
+    name: "Hôtel Balzac",
+    place: de ? "Paris, Frankreich" : "Paris, France",
+    copy: de
+      ? "Rote Tomaten, frischer Käse und ein Blatt Basilikum. Im Hôtel Balzac kommt der Salat auf weißem Porzellan mit sanft gewelltem Rand auf den Tisch."
+      : "Red tomatoes, fresh cheese and a basil leaf. At Hôtel Balzac, the salad is served on white porcelain with a gently scalloped rim.",
+    room: "balzac-hotel", image: "balzac-table",
+    alt: de ? "Tomaten, Käse und Basilikum auf dem gewellten weißen Teller im Hôtel Balzac." : "Tomatoes, cheese and basil on a scalloped white plate at Hôtel Balzac.",
+    credit: "Hôtel Balzac, © Kate Devine", roomCredit: "© Matthieu Salvaing",
+    href: "https://www.hotelbalzac.paris/", link: de ? "Zum Hôtel Balzac" : "Visit Hôtel Balzac",
+  },
+];
+---
+
+<section id="referenzen" class="references" aria-labelledby="reference-heading">
+  <h2 id="reference-heading">{title}</h2>
+  <Slider variant="references" label={de ? "Schönwald in Hotels und Restaurants" : "Schönwald in hotels and restaurants"}>
+    {houses.map(house => (
+      <article class:list={["reference", { "reference--pair": house.room }]} data-house={house.image}>
+        <div class="reference__pictures">
+          {house.room && <img class="reference__room" src={imagePath(house.room)} loading="lazy" decoding="async" alt="" />}
+          <picture>
+            {house.mobileImage && <source media="(max-width: 700px)" srcset={imagePath(house.mobileImage)} />}
+            <img class="reference__table" src={imagePath(house.image)} loading="lazy" decoding="async" alt={house.alt} />
+          </picture>
+        </div>
+        <div class="reference__story">
+          <h3>{house.name}</h3>
+          <p>{house.copy}</p>
+          <a class="editorial-link" href={house.href}><span>{house.link}</span> <i aria-hidden="true">↗</i></a>
+        </div>
+        <footer class="reference__footer">
+          <span class="reference__place">{house.place}</span>
+          <small>{house.roomCredit && <span class="reference__room-credit">{house.roomCredit} · </span>}{house.credit}</small>
+        </footer>
+      </article>
+    ))}
+  </Slider>
+</section>
+
+<style>
+  .references {
+    --sd-heading: var(--sd-paper);
+    position: relative;
+    color: var(--sd-paper);
+    background: var(--sd-ink);
+  }
+  .references h2 {
+    position: absolute;
+    top: clamp(24px, 3vw, 48px);
+    inset-inline: 0;
+    z-index: 1;
+    text-align: center;
+    pointer-events: none;
+    font: italic 400 clamp(1.7rem, 2.7vw, 3.2rem) / 1 var(--font-display-italic);
+  }
+  .reference {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: clamp(550px, 48vw, 820px);
+    padding: 100px max(80px, 11vw) 150px;
+    text-align: center;
+  }
+  .reference__pictures, .reference::before { position: absolute; inset: 0; }
+  .reference__pictures { z-index: -2; }
+  .reference__pictures img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .reference--pair .reference__room { width: 58%; }
+  .reference--pair .reference__table { width: 42%; left: auto; }
+  [data-house="pater-noster"] .reference__table { object-position: 55% 78%; }
+  [data-house="borski-table"] .reference__table { object-position: center 70%; }
+  .reference::before {
+    content: "";
+    z-index: -1;
+    background: linear-gradient(180deg, rgb(22 13 10 / .62), transparent 25%, transparent 76%, rgb(22 13 10 / .78)),
+      radial-gradient(ellipse at 50% 40%, rgb(22 13 10 / .8) 8%, rgb(22 13 10 / .64) 32%, transparent 78%);
+  }
+  .reference__story { display: grid; justify-items: center; gap: 12px; }
+  .reference h3 { font-size: clamp(3rem, 6.4vw, 7.5rem); text-transform: uppercase; text-wrap: balance; }
+  .reference__story p { max-width: 46ch; text-wrap: balance; }
+  .reference__story a { margin-top: 2px; }
+  .reference__story a span { text-decoration: underline; text-underline-offset: .25em; }
+  .reference__footer {
+    position: absolute; inset: auto var(--sd-gutter) 18px;
+    display: grid; justify-items: center; gap: 4px;
+  }
+  .reference__place { font-size: .94rem; font-weight: 600; }
+  .reference__footer small { font-size: .75rem; }
+  @media (max-width: 700px) {
+    .reference { min-height: clamp(520px, 146vw, 680px); padding: 92px 20px 165px; }
+    .reference h3 { font-size: clamp(2.6rem, 10.5vw, 4.5rem); }
+    .reference--pair .reference__room, .reference__room-credit { display: none; }
+    .reference--pair .reference__table { width: 100%; }
+    .reference__footer { inset-inline: 68px; min-height: 44px; align-content: center; }
+    .reference__footer small { line-height: 1.2; }
+  }
+</style>

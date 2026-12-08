@@ -4,13 +4,14 @@ import { getLangFromUrl, useTranslations } from "../i18n/ui";
 /** Horizontale Bildstrecke mit Pfeilen (Figma: Kollektionen-Teaser, „On stage“). Slides kommen über den Slot. */
 interface Props {
   label: string;
+  variant?: "standard" | "collections" | "references";
 }
 
-const { label } = Astro.props;
+const { label, variant = "standard" } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 
-<div class="pg-slider" data-slider>
+<div class:list={["pg-slider", `pg-slider--${variant}`]} data-slider>
   <div class="pg-slider__track" data-track role="region" aria-label={label} tabindex="0">
     <slot />
   </div>
@@ -75,6 +76,62 @@ const t = useTranslations(getLangFromUrl(Astro.url));
     opacity: 0.3;
     cursor: default;
   }
+
+  .pg-slider--collections .pg-slider__track {
+    --slide-gap: clamp(12px,1.15vw,20px);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2 * var(--slide-gap)) / 3);
+    gap: var(--slide-gap);
+    overscroll-behavior-x: contain;
+  }
+  .pg-slider--references .pg-slider__track {
+    gap: 0;
+    overscroll-behavior-x: contain;
+  }
+  .pg-slider--references .pg-slider__track > :global(*) { width: 100%; }
+  .pg-slider--references .pg-slider__track:focus-visible { outline-offset: -4px; }
+  :is(.pg-slider--collections,.pg-slider--references) .pg-slider__controls {
+    display: none;
+    position: absolute;
+    inset: 42% 12px auto;
+    transform: translateY(-50%);
+    margin: 0;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  :is(.pg-slider--collections,.pg-slider--references).is-ready .pg-slider__controls { display: flex; }
+  :is(.pg-slider--collections,.pg-slider--references) .pg-slider__controls button {
+    pointer-events: auto;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    color: var(--sd-clay);
+    background: var(--sd-paper);
+  }
+  :is(.pg-slider--collections,.pg-slider--references) .pg-slider__controls button:not(:disabled):hover {
+    color: var(--sd-paper);
+    background: var(--sd-clay);
+  }
+  :is(.pg-slider--collections,.pg-slider--references) .pg-slider__controls button:disabled {
+    opacity: .65;
+    color: var(--sd-ink);
+  }
+  @media (max-width: 900px) {
+    .pg-slider--collections .pg-slider__track { grid-auto-columns: calc((100% - var(--slide-gap)) / 2); }
+  }
+  .pg-slider--references .pg-slider__controls {
+    inset: 50% var(--sd-gutter) auto;
+  }
+  @media (max-width: 700px) {
+    .pg-slider--references .pg-slider__controls { inset: auto var(--sd-gutter) 18px; transform: none; }
+  }
+  @media (max-width: 600px) {
+    .pg-slider--collections .pg-slider__track { grid-auto-columns: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pg-slider__track { scroll-behavior: auto; }
+  }
 </style>
 
 <script>
@@ -96,8 +153,16 @@ const t = useTranslations(getLangFromUrl(Astro.url));
 
     prev.addEventListener("click", () => track.scrollBy({ left: -step() }));
     next.addEventListener("click", () => track.scrollBy({ left: step() }));
+    track.addEventListener("keydown", event => {
+      if (event.target !== track) return;
+      const { key } = event;
+      if (key !== "ArrowLeft" && key !== "ArrowRight") return;
+      event.preventDefault();
+      track.scrollBy({ left: key === "ArrowRight" ? step() : -step() });
+    });
     track.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     update();
+    slider.classList.add("is-ready");
   });
 </script>
