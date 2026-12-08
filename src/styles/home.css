@@ -66,8 +66,10 @@
 .moment__intro .editorial-link { margin-top: 12px; }
 @media (min-width: 1041px) {
   .moment {
-    grid-template-columns: min(54%, 1800px) minmax(0, 1fr);
-    min-height: clamp(420px, min(51vw, calc(100svh - 82px)), 830px);
+    grid-template-columns: 40% minmax(0, 1fr);
+    --hero-base-height: clamp(420px, min(51vw, calc(100svh - 82px)), 830px);
+    /* A 40vw photo needs at least 45vw of height for an 8:9 portrait on wide screens. */
+    min-height: max(calc(var(--hero-base-height) + 100px), 45vw);
   }
   .moment__photo {
     grid-area: 1 / 1 / 2 / 2;
