@@ -32,19 +32,12 @@ const collections = [
     </div>
   </section>
 
-  <section class="table-story">
-    <DisplayTitle lead={de ? "Noch vor dem" : "Before the"} stacked>{de ? "ersten Gang" : "first course"}</DisplayTitle>
-    <div>
-      <p>{de ? "Auf dem Tisch liegt ein einzelner Teller. Sein breiter Rand nimmt das Licht aus dem Raum auf. Daneben ein Glas, eine gefaltete Serviette. Noch ist nichts serviert, und schon hat der Gast einen Eindruck vom Haus." : "A single plate waits on the table. Its broad rim catches the light from the room. Beside it sit a glass and a folded napkin. The guest already has a sense of the house, before a dish has left the kitchen."}</p>
-      <p>{de ? "Für diesen ersten Eindruck entwirft Schönwald Porzellan. Manche Formen geben einer kleinen Vorspeise viel weißen Raum. Andere bringen mit einer petrolblauen Glasur Farbe bis an den Rand." : "Schönwald designs porcelain with that first impression in mind. Some shapes give a small starter a generous stretch of white. Others bring a petrol-blue glaze right to the edge."}</p>
-    </div>
-  </section>
-
   <section id="kollektionen" class="selection">
-    <div class="section-top">
-      <DisplayTitle lead={de ? "Die" : "The"}>{de ? "Kollektionen" : "collections"}</DisplayTitle>
-      <a class="editorial-link" href={base}><span>{de ? "Alle Kollektionen" : "All collections"}</span> <i aria-hidden="true">↗</i></a>
-    </div>
+    <header class="table-story">
+      <a class="table-story__link" href={base}>{de ? "Alle Kollektionen" : "All collections"}</a>
+      <DisplayTitle lead={de ? "Noch vor dem" : "Before the"} stacked>{de ? "ersten Gang" : "first course"}</DisplayTitle>
+      <p>{de ? "Am Rand eines Tellers fängt sich das Licht. Daneben ein Glas, eine gefaltete Serviette. Schon das erste Gedeck erzählt vom Haus." : "A plate catches the light. Beside it sit a glass and a folded napkin. These first details tell guests something about the house."}</p>
+    </header>
     <div class="collection-grid">
       {collections.map(c => <a class="collection" href={base+c.slug+"/"}>
         <div class="collection__photo"><img src={img+c.slug+".webp"} alt="" width={c.width} height="850" loading="lazy" /></div>
