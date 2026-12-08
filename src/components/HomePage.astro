@@ -14,13 +14,14 @@ const de = lang === "de";
 const path = (value: string) => getLocalizedPath(value,lang);
 const base = path("/kollektionen/");
 const img = "/images/editorial/";
+const kumo = catalogue.find(item => item.slug === "kumo");
 const featured = [
-  { name: "KUMO", slug: "kumo",
-    line: de ? "Sanft gerundet. Feines Noble China." : "Soft curves in fine Noble China." },
   { name: "DELIGHT VIBES", slug: "delight-vibes",
     line: de ? "Feine Relieflinien fangen das Licht." : "Fine lines in relief catch the light." },
   { name: "ALLURE", slug: "allure",
     line: de ? "Facetten in warmem BoneWhite." : "Faceted edges in warm BoneWhite." },
+  { name: "KUMO", slug: "kumo",
+    line: de ? "Sanft gerundet. Feines Noble China." : "Soft curves in fine Noble China." },
 ];
 const collections = [
   ...featured,
@@ -51,6 +52,20 @@ const collections = [
         <li>{de ? "Zu Hause in Design-Hotels weltweit" : "At home in design hotels worldwide"}</li>
       </ul>
   </section>
+
+  {kumo?.award && <section id="kumo-award" class="award-feature" aria-labelledby="kumo-award-title">
+    <div class="award-feature__copy">
+      <p class="award-feature__prize" lang="en">{kumo.award.name}</p>
+      <h2 id="kumo-award-title">KUMO</h2>
+      <p>{de ? "Die ersten Entwürfe hießen „Clouds“. Aus Claudia Schoemigs Experimenten mit flüssigem Porzellan entstand eine Kollektion mit den weichen Konturen einer Wolke. Die Jury kürte KUMO zum „Winner“ in der Kategorie Tabletop." : "The first designs were called “Clouds”. Working with liquid porcelain, Claudia Schoemig shaped a collection with the soft contours of a cloud. The jury named KUMO a Winner in the Tabletop category."}</p>
+      <div class="award-feature__links">
+        <a class="editorial-link" href={kumo.award.article[lang]}><span>{de ? "Die Geschichte hinter KUMO" : "The story behind KUMO"}</span><i aria-hidden="true">↗</i></a>
+        <a class="editorial-link" href={base+"kumo/"}><span>{de ? "Zur Kollektion" : "Explore KUMO"}</span><i aria-hidden="true">→</i></a>
+      </div>
+    </div>
+    <img src={img+"kumo-award-2027.webp"} width="1400" height="700" loading="lazy"
+      alt={de ? "Das Signet „German Design Award Winner 2027“ auf einem Arrangement aus weißen KUMO-Tellern und Schalen." : "The German Design Award Winner 2027 mark over an arrangement of white KUMO plates and bowls."} />
+  </section>}
 
   <CollectionSpotlight />
 
