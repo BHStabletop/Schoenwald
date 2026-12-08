@@ -39,10 +39,18 @@ interface Entry {
   lead: Copy;
   story: Copy;
   designer?: string;
+  award?: { name: string; story: Copy; article: Copy };
 }
 
 export const catalogue: Entry[] = [
   { slug: "kumo", name: "KUMO", section: "premium", designer: "claudia-schoemig",
+    award: {
+      name: "German Design Award 2027",
+      story: copy("Die Jury zeichnete KUMO in der Kategorie „Excellent Product Design – Tabletop“ als „Winner“ aus. Die weichen, an Wolken erinnernden Konturen entstanden, als Claudia Schoemig in ihrem Berliner Atelier mit dem Gießen von Porzellan experimentierte.",
+        "The jury named KUMO a Winner in the Excellent Product Design, Tabletop category. The soft, cloud-like contours took shape as Claudia Schoemig experimented with slip casting in her Berlin studio."),
+      article: copy("https://www.bhs-tabletop.com/de-de/blog/artikel/kumo-ist-winner-beim-german-design-award-2027/",
+        "https://www.bhs-tabletop.com/en-en/blog/post/kumo-named-winner-at-the-german-design-award-2027/"),
+    },
     lead: copy("Sanfte Rundungen in feinem Noble China.", "Soft curves in fine Noble China."),
     story: copy("Die Schalen lassen dem Anrichten viel Freiheit. Rundungen fangen eine Sauce auf, die helle Fläche gibt einer einzelnen Zutat Raum. KUMO VELVET ergänzt den Glanz des Porzellans um mattierte Flächen.", "The bowls leave room to compose a dish. Curved sides gather a sauce while a pale surface gives a single ingredient space. KUMO VELVET introduces a matt finish alongside the sheen of the porcelain.") },
   { slug: "delight", name: "DELIGHT", section: "premium", designer: "christian-haas",

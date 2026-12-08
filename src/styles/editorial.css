@@ -70,13 +70,24 @@
 .kiln-panel figcaption { padding:15px var(--sd-gutter); font-size:.94rem; }
 .product-cover h1 { font-size: clamp(2rem,14.4cqi,6.2rem); }
 .product-cover + .feature-spread { padding-bottom:0; }
+.collection-award {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: start;
+  padding-block: clamp(36px, 5vw, 72px);
+  border-block: 1px solid var(--sd-rule);
+}
+.collection-award h2 { font-size: clamp(2.2rem, 3.8vw, 4.4rem); max-width: 13ch; }
+.collection-award .text-link { margin-top: .75rem; }
+.collection-award + .feature-spread { padding-bottom: 0; }
 @media(max-width:850px) {
   .portfolio-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .designer-profile { grid-template-columns: 140px minmax(0,1fr); gap:12px 30px; }
   .portraits { grid-row: span 2; }
 }
 @media(max-width:680px) {
-  .journal-cover,.feature-spread,.reading-block,.heritage-block { grid-template-columns:minmax(0,1fr); }
+  .journal-cover,.feature-spread,.reading-block,.heritage-block,.collection-award { grid-template-columns:minmax(0,1fr); }
   .journal-cover > div { padding-block:38px; }
   .journal-cover > img { height:clamp(210px,60vw,380px); }
   .chapter-nav { gap:0 20px; padding-block:10px; }
