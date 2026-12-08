@@ -35,7 +35,7 @@ const collections = [
     <div class="moment__content">
       <h1><img src={img+"shape-the-moment.png"} width="2003" height="474" alt="Shape the moment." /></h1>
       <div class="moment__intro">
-        <p>{de ? "Porzellan für Restaurants und Hotels mit eigener Handschrift." : "Porcelain for restaurants and hotels with a signature of their own."}</p>
+        <p>{de ? "Design, das Restaurants und Hotels unverwechselbar macht." : "Design that sets restaurants and hotels apart."}</p>
         <a class="editorial-link" href="#kollektionen"><span>{de ? "Kollektionen entdecken" : "Explore the collections"}</span> <i aria-hidden="true">↓</i></a>
       </div>
     </div>
@@ -44,7 +44,12 @@ const collections = [
   <section id="kollektionen" class="selection">
     <header class="table-story">
       <DisplayTitle lead={de ? "Noch vor dem" : "Before the"} stacked>{de ? "ersten Gang" : "first course"}</DisplayTitle>
-      <p>{de ? "Am Rand eines Tellers fängt sich das Licht. Daneben ein Glas, eine gefaltete Serviette. Schon das erste Gedeck erzählt vom Haus." : "A plate catches the light. Beside it sit a glass and a folded napkin. These first details tell guests something about the house."}</p>
+      <p>{de ? "Bei SCHÖNWALD erzählt jeder Tisch eine Geschichte. Seit 1879 im Handwerk verwurzelt, sind unsere Kollektionen an den schönsten Orten der Welt zu Hause und prägen dort angesagte Adressen. Ihr unverwechselbares Design gibt jedem Konzept eine eigene Identität und schafft Momente, die bleiben." : "At SCHÖNWALD, every table tells a story. Rooted in craftsmanship since 1879, our collections are at home in some of the world’s most beautiful places, shaping the character of sought-after restaurants and hotels. Their distinctive design gives each concept an identity of its own and creates moments that stay with guests."}</p>
+      <ul class="table-story__proofs" role="list">
+        <li>{de ? "Seit 1879" : "Since 1879"}</li>
+        <li>German Design Award</li>
+        <li>{de ? "Zu Hause in Design-Hotels weltweit" : "At home in design hotels worldwide"}</li>
+      </ul>
     </header>
     <Slider variant="collections" label={de ? "Kollektionen" : "Collections"}>
       {collections.map(c => <a class="collection" href={base+c.slug+"/"}>

@@ -62,7 +62,7 @@
 }
 .moment h1 { width: min(53vw,810px); margin: 0; }
 .moment h1 img { width: 100%; height: auto; }
-.moment__intro { max-width: 39ch; }
+.moment__intro { max-width: 100%; text-wrap: balance; }
 .moment__intro .editorial-link { margin-top: 12px; }
 @media (min-width: 1041px) {
   .moment {
@@ -82,6 +82,19 @@
     padding: clamp(54px, 7vw, 100px) clamp(28px, 4vw, 112px);
   }
   .moment h1 { width: min(100%, 729px); }
+  .moment__intro p { font-size: clamp(.9375rem, 1.15vw, 1.25rem); }
+}
+@media (max-width: 1040px) {
+  .moment { min-height: 0; grid-template-rows: clamp(350px, 68svh, 590px) auto; }
+  .moment__photo, .moment::after { grid-area: 1 / 1 / 2 / 2; }
+  .moment__content { display: contents; }
+  .moment h1 {
+    grid-area: 1 / 1;
+    place-self: start center;
+    margin-top: clamp(70px, 13svh, 138px);
+  }
+  .moment__intro { grid-area: 2 / 1; padding: 18px var(--sd-gutter) 12px; }
+  .moment__intro .editorial-link { margin-top: 2px; }
 }
 .selection,.studio,.social { padding-inline: var(--sd-gutter); max-width: 1880px; margin-inline: auto; }
 .selection {
@@ -95,7 +108,29 @@
   margin-bottom: clamp(40px,6.4vw,96px);
 }
 .table-story .type-accent { margin-inline: auto; }
-.table-story p { max-width: 48ch; text-wrap: balance; }
+.table-story p { max-width: 62ch; text-wrap: pretty; }
+.table-story__proofs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .3em 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--sd-clay);
+  font-size: .94rem;
+  font-weight: 550;
+}
+.table-story__proofs li + li::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin-inline: .75em;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: currentColor;
+}
 .selection__action {
   display: flex;
   justify-content: center;
@@ -142,14 +177,13 @@
   .collection p { font-size:.92rem; }
 }
 @media(max-width:600px) {
-  .moment { min-height:clamp(560px,82svh,725px); }
   .moment__photo { object-position:41% bottom; }
   .moment::after {
     background:linear-gradient(to bottom, rgb(20 10 8 / .7), rgb(20 10 8 / .34) 48%, transparent 72%);
   }
-  .moment__content { justify-content:center; padding-block:70px 38%; gap:20px; }
-  .moment h1 { width:100%; }
-  .moment__intro { max-width:31ch; }
+  .moment h1 { width:calc(100% - 2 * var(--sd-gutter)); }
+  .table-story__proofs { flex-direction: column; }
+  .table-story__proofs li + li::before { content: none; }
   .collection img { aspect-ratio:1.2; }
   .collection__title { margin-top:14px; }
   .studio img { max-height:420px; }
