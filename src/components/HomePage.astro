@@ -3,7 +3,6 @@ import Slider from "./Slider.astro";
 import ReferenceStories from "./ReferenceStories.astro";
 import MemorableStay from "./MemorableStay.astro";
 import KumoSpotlight from "./KumoSpotlight.astro";
-import CreateStory from "./CreateStory.astro";
 import { catalogue } from "../data/catalogue";
 import DisplayTitle from "./DisplayTitle.astro";
 import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
@@ -72,8 +71,6 @@ const collections = [
       <a class="pg-btn" href={base}>{de ? "Alle Kollektionen" : "All collections"}</a>
     </div>
   </section>
-
-  <CreateStory />
 
   <section class="service">
     <div class="service__copy">
