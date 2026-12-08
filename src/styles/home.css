@@ -66,17 +66,18 @@
 .moment__intro .editorial-link { margin-top: 12px; }
 @media (min-width: 1041px) {
   .moment {
-    grid-template-columns: 40% minmax(0, 1fr);
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
     --hero-base-height: clamp(420px, min(51vw, calc(100svh - 82px)), 830px);
-    /* A 40vw photo needs at least 45vw of height for an 8:9 portrait on wide screens. */
-    min-height: max(calc(var(--hero-base-height) + 100px), 45vw);
+    /* Keep the right-hand photo in portrait even on ultrawide displays. */
+    min-height: max(calc(var(--hero-base-height) + 100px), 50vw);
   }
   .moment__photo {
-    grid-area: 1 / 1 / 2 / 2;
+    grid-area: 1 / 2 / 2 / 3;
+    mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / .15) 5%, rgb(0 0 0 / .78) 15%, black 24%);
   }
   .moment::after { content: none; }
   .moment__content {
-    grid-area: 1 / 2;
+    grid-area: 1 / 1;
     justify-content: center;
     padding: clamp(54px, 7vw, 100px) clamp(28px, 4vw, 112px);
   }
