@@ -101,6 +101,7 @@
   padding-block: clamp(32px,3.8vw,68px) clamp(60px,8vw,130px);
 }
 .table-story {
+  padding: clamp(32px,3.8vw,68px) var(--sd-gutter) 0;
   display: grid;
   justify-items: center;
   text-align: center;

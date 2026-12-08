@@ -1,6 +1,7 @@
 ---
 import Slider from "./Slider.astro";
 import ReferenceStories from "./ReferenceStories.astro";
+import CollectionSpotlight from "./CollectionSpotlight.astro";
 import { catalogue } from "../data/catalogue";
 import DisplayTitle from "./DisplayTitle.astro";
 import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
@@ -41,8 +42,7 @@ const collections = [
     </div>
   </section>
 
-  <section id="kollektionen" class="selection">
-    <header class="table-story">
+  <section class="table-story">
       <DisplayTitle lead={de ? "Noch vor dem" : "Before the"} stacked>{de ? "ersten Gang" : "first course"}</DisplayTitle>
       <p>{de ? "Bei SCHÖNWALD erzählt jeder Tisch eine Geschichte. Seit 1879 im Handwerk verwurzelt, sind unsere Kollektionen an den schönsten Orten der Welt zu Hause und prägen dort angesagte Adressen. Ihr unverwechselbares Design gibt jedem Konzept eine eigene Identität und schafft Momente, die bleiben." : "At SCHÖNWALD, every table tells a story. Rooted in craftsmanship since 1879, our collections are at home in some of the world’s most beautiful places, shaping the character of sought-after restaurants and hotels. Their distinctive design gives each concept an identity of its own and creates moments that stay with guests."}</p>
       <ul class="table-story__proofs" role="list">
@@ -50,7 +50,11 @@ const collections = [
         <li>German Design Award</li>
         <li>{de ? "Zu Hause in Design-Hotels weltweit" : "At home in design hotels worldwide"}</li>
       </ul>
-    </header>
+  </section>
+
+  <CollectionSpotlight />
+
+  <section id="kollektionen" class="selection" aria-label={de ? "Kollektionen" : "Collections"}>
     <Slider variant="collections" label={de ? "Kollektionen" : "Collections"}>
       {collections.map(c => <a class="collection" href={base+c.slug+"/"}>
         <div class="collection__photo"><img src={img+c.slug+".webp"} alt="" width="728" height="850" loading="lazy" /></div>
@@ -74,10 +78,10 @@ const collections = [
 
   <section id="design" class="studio">
     <img src={img+"atelier.webp"} width="943" height="1100" loading="lazy"
-      alt={de ? "Das Designteam begutachtet Porzellanformen im Atelier." : "The design team examines porcelain shapes in the studio."} />
+      alt={de ? "Das Team betrachtet eine weiße Tasse mit Untertasse. Weitere Porzellanformen stehen auf dem Ateliertisch." : "The team looks at a white cup and saucer, with more porcelain pieces on the studio table."} />
     <div class="studio__copy">
       <DisplayTitle lead={de ? "Entwürfe mit" : "Designs with a"} stacked>{de ? "Handschrift" : "signature"}</DisplayTitle>
-      <p>{de ? "Bei KUMO lässt Claudia Schoemig die Kontur einer Schale weich auslaufen. Carsten Gollnick gibt ALLURE eine facettierte Fahne, auf der das Licht von Fläche zu Fläche wandert." : "For KUMO, Claudia Schoemig lets the outline of a bowl fall into a soft curve. Carsten Gollnick gives ALLURE a faceted rim that carries light from one plane to the next."}</p>
+      <p>{de ? "Wie liegt die Tasse in der Hand? Wie sitzt sie auf der Untertasse? Im Atelier prüft das Team solche Details am Porzellan selbst, vom ersten Entwurf bis zur fertigen Form." : "How does the cup feel in the hand? How does it sit on its saucer? In the studio, the team works through these details with the porcelain in hand, from the first design to the finished piece."}</p>
       <a class="editorial-link" href={path("/designer/")}><span>{de ? "Die Designer kennenlernen" : "Meet the designers"}</span> <i aria-hidden="true">↗</i></a>
     </div>
   </section>

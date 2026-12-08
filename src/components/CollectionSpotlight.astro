@@ -1,0 +1,149 @@
+---
+import { currentSpotlight, spotlights } from "../data/spotlight";
+import { getLangFromUrl, getLocalizedPath, useTranslations } from "../i18n/ui";
+
+const lang = getLangFromUrl(Astro.url);
+const de = lang === "de";
+const email = useTranslations(lang)("contact.email");
+const sampleLabel = de ? "Muster anfragen" : "Request a sample";
+const sampleSubject = de ? "Musteranfrage" : "Sample enquiry";
+const active = currentSpotlight(Date.now());
+---
+
+<section id="spotlight" aria-label="Spotlight">
+  {Object.entries(spotlights).map(([edition, item]) => {
+    const href = getLocalizedPath("/kollektionen/" + item.slug + "/", lang);
+    const discover = de ? item.name + " entdecken" : "Explore " + item.name;
+    return (
+      <div class="spotlight-card" data-spotlight-edition={edition} data-collection={item.name} hidden={edition !== active}>
+        <a class="spotlight-photo" href={href} data-discover="image" aria-label={discover}>
+          <img src={"/images/editorial/" + item.photo.file} width={item.photo.width} height={item.photo.height}
+            alt={item.photo.alt[lang]} loading="lazy" decoding="async" />
+        </a>
+        <div class="spotlight-copy">
+          <p class="spotlight-kicker">{item.kicker[lang]}</p>
+          <h2>{item.name}</h2>
+          <p class="spotlight-claim" lang="en">{item.claim}</p>
+          <p class="spotlight-body">{item.copy[lang]}</p>
+          {item.designer && <p class="spotlight-credit">Design: {item.designer}</p>}
+          {item.material && <p>{item.material}</p>}
+          <div class="spotlight-actions">
+            <a class="pg-btn" href={href} data-discover="button">{discover}</a>
+            <a class="editorial-link" data-sample href={"mailto:" + email + "?subject=" + encodeURIComponent(sampleSubject + " · " + item.name)}>
+              <span>{sampleLabel}</span> <i aria-hidden="true">→</i>
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  })}
+  <dialog id="spotlight-sample" aria-labelledby="sample-title">
+    <form method="dialog" class="sample-close"><button aria-label={de ? "Schließen" : "Close"}>×</button></form>
+    <h2 id="sample-title">{sampleLabel}</h2>
+    <form class="sample-form">
+      <label>{de ? "Kollektion" : "Collection"}<input name="collection" readonly /></label>
+      <label>{de ? "Welche Stücke interessieren Sie?" : "Which pieces are you interested in?"}<textarea name="message" rows="3"></textarea></label>
+      <button class="pg-btn" type="submit">{de ? "E-Mail-Entwurf öffnen" : "Open email draft"}</button>
+    </form>
+  </dialog>
+</section>
+
+<script>
+  const spotlight = document.querySelector<HTMLElement>("#spotlight [data-collection]:not([hidden])");
+  const dialog = document.querySelector<HTMLDialogElement>("#spotlight-sample");
+  if (spotlight && dialog) {
+    const collection = spotlight.dataset.collection!;
+    const campaign = new URLSearchParams();
+    const search = new URLSearchParams(location.search);
+    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+      const value = search.get(key);
+      if (value) campaign.set(key, value);
+    }
+    function track(event: string, placement?: string) {
+      try {
+        if (localStorage.getItem("cookie-consent") !== "accepted") return false;
+      } catch {
+        return false;
+      }
+      const analytics = window as Window & { dataLayer?: unknown[] };
+      (analytics.dataLayer ??= []).push({ event, collection, ...Object.fromEntries(campaign), ...(placement && { placement }) });
+      return true;
+    }
+
+    let visible = false;
+    let viewed = false;
+    function recordView() {
+      if (visible && !viewed) viewed = track("spotlight_view");
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+      recordView();
+      if (viewed) observer.disconnect();
+    }, { threshold: 0.25 });
+    observer.observe(spotlight);
+    window.addEventListener("cookie-consent-updated", recordView);
+
+    for (const link of spotlight.querySelectorAll<HTMLAnchorElement>("[data-discover]")) {
+      const destination = new URL(link.href);
+      campaign.forEach((value, key) => destination.searchParams.set(key, value));
+      link.href = destination.href;
+      link.addEventListener("click", () => track("spotlight_collection_click", link.dataset.discover));
+    }
+
+    const sample = spotlight.querySelector<HTMLAnchorElement>("[data-sample]")!;
+    const form = dialog.querySelector<HTMLFormElement>(".sample-form")!;
+    const collectionField = form.querySelector<HTMLInputElement>("input")!;
+    const message = form.querySelector<HTMLTextAreaElement>("textarea")!;
+    sample.addEventListener("click", event => {
+      if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      collectionField.value = collection;
+      dialog.showModal();
+      message.focus();
+      track("spotlight_sample_open");
+    });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const email = new URL(sample.href);
+      if (message.value.trim()) email.search += "&body=" + encodeURIComponent(message.value.trim());
+      track("spotlight_sample_email_draft");
+      window.location.href = email.href;
+    });
+  }
+</script>
+
+<style>
+  #spotlight { margin: 0 auto; width: min(calc(100% - 2 * var(--sd-gutter)), 1140px); }
+  .spotlight-card { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); background: var(--sd-secondary); }
+  .spotlight-card[hidden] { display: none; }
+  .spotlight-photo { position: relative; display: block; overflow: hidden; width: 100%; min-width: 0; min-height: 100%; aspect-ratio: 1.18; }
+  .spotlight-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: transform .35s ease; }
+  .spotlight-photo:focus-visible { outline-offset: -4px; z-index: 1; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .spotlight-photo:hover img { transform: scale(1.02); }
+  }
+  .spotlight-copy { align-self: center; padding: clamp(26px, 3vw, 52px); }
+  .spotlight-copy .spotlight-kicker, .spotlight-copy .spotlight-credit { font-size: .875rem; font-weight: 550; }
+  .spotlight-copy h2 { margin: .52em 0 0; color: var(--sd-ink); }
+  .spotlight-copy .spotlight-claim { font: italic clamp(1.6rem, 2.3vw, 2.4rem)/1.1 var(--font-display-italic); }
+  .spotlight-copy .spotlight-body { margin-top: 1.3rem; max-width: 39ch; }
+  .spotlight-copy .spotlight-credit { margin-top: .8rem; }
+  .spotlight-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem; margin-top: 1.65rem; }
+  .spotlight-actions .pg-btn, .sample-form .pg-btn { font-size: 1rem; font-weight: 550; padding-inline: 1.2rem; }
+  dialog { margin: auto; width: min(30rem, calc(100% - 2rem)); max-height: 90dvh; padding: 2rem; background: var(--sd-paper); color: var(--sd-ink); }
+  dialog::backdrop { background: rgb(46 17 15 / .6); }
+  dialog h2 { font-size: 2.25rem; padding-right: 1rem; }
+  .sample-close { float: right; }
+  .sample-close button { width: 44px; height: 44px; font-size: 1.6rem; cursor: pointer; }
+  .sample-form { display: grid; gap: 1rem; margin-top: 1.75rem; clear: both; }
+  .sample-form label { display: grid; gap: .35rem; font-size: 1rem; }
+  .sample-form :is(input, textarea) { border: 1px solid var(--sd-clay); padding: .6rem; color: inherit; }
+  .sample-form textarea { resize: vertical; }
+  @media (max-width: 760px) {
+    .spotlight-card { grid-template-columns: 1fr; }
+    .spotlight-photo { aspect-ratio: 4 / 5; min-height: 0; }
+    .spotlight-copy { padding: clamp(24px, 5vw, 40px); }
+    .spotlight-actions { flex-direction: column; align-items: stretch; }
+    .spotlight-actions .editorial-link { justify-content: center; }
+  }
+</style>
