@@ -4,8 +4,6 @@ import LanguageSwitch from "./LanguageSwitch.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-interface Props { overlay?: boolean }
-const { overlay = false } = Astro.props;
 const path = (value: string) => getLocalizedPath(value, lang);
 const current = Astro.url.pathname.replace(/\/$/,"");
 const isCurrent = (href: string) => current === href.replace(/\/$/,"");
@@ -17,9 +15,9 @@ const links = [
 ];
 ---
 
-<header class:list={["sd-header", { overlay }]}>
+<header class="sd-header">
   <a class="wordmark" href={getLocalizedPath("/", lang)}>
-    <img src={overlay ? "/images/editorial/schoenwald-germany.png" : "/images/editorial/schoenwald-ink.png"} width="498" height="110" alt="SCHÖNWALD Germany" />
+    <img src="/images/editorial/schoenwald-ink.png" width="498" height="110" alt="SCHÖNWALD Germany" />
   </a>
   <nav class="desktop" aria-label={t("nav.main")}>
     {links.map(({href, title}) => <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>{title}</a>)}
@@ -42,7 +40,6 @@ const links = [
     background:var(--sd-paper);
     z-index:5;
   }
-  .sd-header.overlay { position:absolute; inset:0 0 auto; background:transparent; color:var(--sd-paper); }
   .desktop,.mobile { grid-area:menu; justify-self:start; }
   .sd-header :global(.pg-lang) { grid-area:language; justify-self:end; }
   .wordmark { display:block; grid-area:logo; justify-self:center; }
@@ -50,9 +47,6 @@ const links = [
   nav { display:flex; align-items:center; gap:clamp(14px,1.65vw,34px); }
   nav a { font-size:.94rem; font-weight:500; text-decoration:none; padding-block:8px; }
   nav a:hover, nav a[aria-current="page"] { text-decoration:underline; text-underline-offset:5px; }
-  .sd-header.overlay :global(.pg-lang a) { color:var(--sd-paper); padding-block:8px; }
-  .sd-header.overlay :global(.pg-lang a.is-active) { color:var(--sd-paper); opacity:1; text-decoration:underline; text-underline-offset:4px; }
-  .sd-header.overlay :global(.pg-lang span) { color:var(--sd-paper); }
   .sd-header :global(.pg-lang a.is-active) { text-decoration:underline; text-underline-offset:4px; }
   .mobile { display:none; }
   @media(max-width:1040px) {
