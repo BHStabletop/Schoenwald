@@ -1,4 +1,5 @@
 ---
+import DisplayTitle from "./DisplayTitle.astro";
 import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
 import { INSTAGRAM_URL } from "../consts";
 import FeedWall from "./FeedWall.astro";
@@ -32,7 +33,7 @@ const collections = [
   </section>
 
   <section class="table-story">
-    <h2>{de ? "Noch bevor der erste Gang kommt." : "Before the first course arrives."}</h2>
+    <DisplayTitle lead={de ? "Noch vor dem" : "Before the"} stacked>{de ? "ersten Gang" : "first course"}</DisplayTitle>
     <div>
       <p>{de ? "Auf dem Tisch liegt ein einzelner Teller. Sein breiter Rand nimmt das Licht aus dem Raum auf. Daneben ein Glas, eine gefaltete Serviette. Noch ist nichts serviert, und schon hat der Gast einen Eindruck vom Haus." : "A single plate waits on the table. Its broad rim catches the light from the room. Beside it sit a glass and a folded napkin. The guest already has a sense of the house, before a dish has left the kitchen."}</p>
       <p>{de ? "Für diesen ersten Eindruck entwirft Schönwald Porzellan. Manche Formen geben einer kleinen Vorspeise viel weißen Raum. Andere bringen mit einer petrolblauen Glasur Farbe bis an den Rand." : "Schönwald designs porcelain with that first impression in mind. Some shapes give a small starter a generous stretch of white. Others bring a petrol-blue glaze right to the edge."}</p>
@@ -41,7 +42,7 @@ const collections = [
 
   <section id="kollektionen" class="selection">
     <div class="section-top">
-      <h2>{de ? "Die Kollektionen" : "The collections"}</h2>
+      <DisplayTitle lead={de ? "Die" : "The"}>{de ? "Kollektionen" : "collections"}</DisplayTitle>
       <a class="editorial-link" href={base}><span>{de ? "Alle Kollektionen" : "All collections"}</span> <i aria-hidden="true">↗</i></a>
     </div>
     <div class="collection-grid">
@@ -55,7 +56,7 @@ const collections = [
 
   <section class="service">
     <div class="service__copy">
-      <h2>{de ? "Der Moment am Tisch" : "The moment at the table"}</h2>
+      <DisplayTitle lead={de ? "Ein Moment" : "A moment"} stacked>{de ? "am Tisch" : "at the table"}</DisplayTitle>
       <p>{de ? "Eine Tasse, mit beiden Händen gereicht. In der goldenen Brühe schwimmen rosa Blüten. Beim Absetzen fällt das Licht auf den weißen Rand. Für einen Augenblick sind Geschirr, Gericht und die Geste des Service eins." : "A cup offered with both hands. Pink petals float on golden broth. As the cup is set down, light catches its white rim. For a moment, the porcelain, the dish and the gesture of service come together."}</p>
     </div>
     <img src={img+"service.webp"} width="1560" height="916" loading="lazy"
@@ -66,7 +67,7 @@ const collections = [
     <img src={img+"atelier.webp"} width="943" height="1100" loading="lazy"
       alt={de ? "Das Designteam begutachtet Porzellanformen im Atelier." : "The design team examines porcelain shapes in the studio."} />
     <div class="studio__copy">
-      <h2>{de ? "Die Form trägt eine Handschrift." : "Every form has a signature."}</h2>
+      <DisplayTitle lead={de ? "Entwürfe mit" : "Designs with a"} stacked>{de ? "Handschrift" : "signature"}</DisplayTitle>
       <p>{de ? "Bei KUMO lässt Claudia Schoemig die Kontur einer Schale weich auslaufen. Carsten Gollnick gibt ALLURE eine facettierte Fahne, auf der das Licht von Fläche zu Fläche wandert." : "For KUMO, Claudia Schoemig lets the outline of a bowl fall into a soft curve. Carsten Gollnick gives ALLURE a faceted rim that carries light from one plane to the next."}</p>
       <a class="editorial-link" href={path("/designer/")}><span>{de ? "Die Designer kennenlernen" : "Meet the designers"}</span> <i aria-hidden="true">↗</i></a>
     </div>
@@ -76,7 +77,7 @@ const collections = [
     <img src={img+"brennofen.webp"} width="1400" height="930" loading="lazy"
       alt={de ? "Porzellanteller stehen in Reihen vor der Glut des Brennofens." : "Rows of porcelain plates in front of the glowing kiln."} />
     <div>
-      <h2>{de ? "Aus Schönwald. Seit 1879." : "From Schönwald. Since 1879."}</h2>
+      <DisplayTitle lead={de ? "Aus Schönwald" : "From Schönwald"} stacked>{de ? "Seit 1879" : "Since 1879"}</DisplayTitle>
       <p>{de ? "Was später auf einer weißen Tischdecke steht, geht hier durchs Feuer. Im Brennofen gewinnt der Scherben seine Härte. Danach wird jeder Teller von Hand geprüft, bevor er seinen Platz im Restaurant findet." : "Before a plate reaches the white tablecloth, it passes through fire. In the kiln the porcelain gains its hardness. Each plate is then inspected by hand before it finds its place in a restaurant."}</p>
       <a class="editorial-link" href={path("/ueber-die-marke/")}><span>{de ? "Über die Marke" : "About the brand"}</span> <i aria-hidden="true">→</i></a>
     </div>
@@ -87,7 +88,7 @@ const collections = [
     <FeedWall />
   </section>
   <section class="contact" id="kontakt">
-    <h2>{de ? "Ihr Tisch. Ihre Handschrift." : "Your table. Your signature."}</h2>
+    <DisplayTitle lead={de ? "Ihr Tisch." : "Your table."} stacked>{de ? "Ihre Handschrift." : "Your signature."}</DisplayTitle>
     <a class="editorial-link" href="mailto:schoenwald@schoenwald.com"><span>{de ? "Kontakt aufnehmen" : "Get in touch"}</span> <i aria-hidden="true">↗</i></a>
   </section>
 </div>

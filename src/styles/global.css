@@ -17,42 +17,41 @@
 }
 
 @font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/newsreader/normal.woff2") format("woff2");
+  font-family: "Bellefair";
+  src: url("/fonts/bellefair/regular.woff2") format("woff2");
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/newsreader/italic.woff2") format("woff2");
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif/italic.woff2") format("woff2");
   font-style: italic;
-  font-weight: 200 800;
+  font-weight: 400;
   font-display: swap;
 }
 
 :root {
-  /* Embedded sRGB swatches in the 2027 SCHÖNWALD catalogue. */
-  --sd-paper: #f0eee8;
-  --sd-ink: #2e110f;
+  /* sRGB values from the four supplied brand swatches. */
+  --sd-paper: #f1eee8;
   --sd-clay: #803d20;
-  --sd-mahogany: #4e1e12;
-  --sd-sand: #ebdacc;
-  --sd-blush: #f5ece5;
-  --sd-rule: #cba688;
+  --sd-secondary: #f1b79c;
+  --sd-ink: #2e110f;
+  --sd-rule: var(--sd-secondary);
   --sd-grey: #dadada;
   --sd-gutter: clamp(20px,5.6vw,112px);
   --color-ground: var(--sd-paper);
-  --color-surface: var(--sd-blush);
+  --color-surface: var(--sd-paper);
   --color-text: var(--sd-ink);
-  --color-text-muted: var(--sd-mahogany);
+  --color-text-muted: var(--sd-ink);
   --color-accent: var(--sd-clay);
   --color-accent-contrast: var(--sd-paper);
   --color-rule: var(--sd-rule);
   --color-placeholder: var(--sd-grey);
   --font-sans-stack: "Albert Sans", Arial, sans-serif;
-  --font-display-stack: "Newsreader", Georgia, serif;
+  --font-display-italic: "Instrument Serif", Georgia, serif;
+  --font-display-stack: "Bellefair", Georgia, serif;
 
   /* Figma-Raster 1440px: Inhalt beginnt bei 250px, rechte Kante bei 1190px */
   --page-max: 1440px;
@@ -88,7 +87,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display-stack);
-  font-weight: 350;
+  font-weight: 400;
   font-optical-sizing: auto;
   text-wrap: balance;
 }
@@ -109,6 +108,30 @@ img {
   display: block;
   max-width: 100%;
 }
+
+::selection { color: var(--sd-ink); background: var(--sd-secondary); }
+
+/* Canela's two-size editorial setting, composed as live, wrapping text. */
+.display-title { text-transform: uppercase; }
+.type-accent {
+  display: inline-block;
+  max-width: 100%;
+  font-family: var(--font-display-italic);
+  font-size: .50em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.18;
+  text-transform: none;
+  transform: scaleY(1.3);
+  transform-origin: left 78%;
+}
+.display-title--stacked > .type-accent:first-child {
+  display: block;
+  width: fit-content;
+  margin-bottom: .28em;
+}
+.type-line { display: block; }
 
 /* Section wrapper — eine Sektion je Figma-Block */
 .pg-section {

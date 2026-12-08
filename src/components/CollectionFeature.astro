@@ -1,4 +1,5 @@
 ---
+import DisplayTitle from "./DisplayTitle.astro";
 import { catalogue, designers } from "../data/catalogue";
 import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
 import "../styles/editorial.css";
@@ -24,7 +25,7 @@ const catalogueUrl = "https://www.bhs-tabletop.com/" + (de ? "de-de" : "en-en") 
   <section class="feature-spread journal-inset">
     <img src={"/images/editorial/"+item.slug+"-detail.webp"} width="810" height="900" loading="lazy" alt={de ? item.name+" im Detail" : item.name+" in detail"} />
     <div>
-      <h2>{de ? "Am Tisch" : "At the table"}</h2>
+      <DisplayTitle lead={de ? "Am" : "At the"}>{de ? "Tisch" : "table"}</DisplayTitle>
       <p>{item.story[lang]}</p>
       {author && <a class="text-link" href={getLocalizedPath("/designer/", lang)+"#"+author.id}>Design · {author.name} <span aria-hidden="true">→</span></a>}
       {hasProductRange && <a class="text-link" href={catalogueUrl+item.slug+"/"}>{de ? "Zum Produktsortiment" : "View the product range"} <span aria-hidden="true">↗</span></a>}

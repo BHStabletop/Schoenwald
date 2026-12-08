@@ -5,9 +5,10 @@
 }
 .journal :is(h1,h2,h3) {
   font-family: var(--font-display-stack);
-  font-weight: 350;
-  letter-spacing: -.032em;
-  line-height: 1.02;
+  font-weight: 400;
+  color: var(--sd-clay);
+  letter-spacing: -.012em;
+  line-height: .98;
   margin: 0;
 }
 .journal h1 { font-size: clamp(3.2rem, 6.8vw, 7.8rem); }
@@ -19,13 +20,15 @@
   grid-template-columns: minmax(0,.94fr) minmax(0,1.06fr);
   max-width: 1900px;
   margin-inline: auto;
-  background: var(--sd-blush);
+  background: var(--sd-paper);
 }
 .journal-cover > div,.feature-spread > div,.heritage-block > div {
   display: grid; align-content: center; justify-items: start; gap: clamp(18px,2.1vw,36px);
 }
-.journal-cover > div { padding: clamp(48px,6.6vw,112px) var(--sd-gutter); }
+.journal-cover > div { container-type:inline-size; padding: clamp(48px,6.6vw,112px) var(--sd-gutter); }
 .journal-cover > img { width: 100%; height: clamp(370px,39vw,625px); object-fit: cover; }
+.journal-cover h1 { max-width:100%; font-size:clamp(1.9rem,13.4cqi,6.5rem); }
+.portfolio-group h2 { text-transform:uppercase; }
 .designer-cover > img { object-position: center 33%; }
 .brand-cover > img { object-position: center 52%; }
 .chapter-nav,.works { display: flex; flex-wrap: wrap; column-gap: clamp(20px,3vw,60px); align-items: baseline; }
@@ -65,7 +68,7 @@
 .kiln-panel { margin:0; background:var(--sd-ink); color:var(--sd-paper); }
 .kiln-panel img { width:100%; height:clamp(260px,38vw,610px); object-fit:cover; }
 .kiln-panel figcaption { padding:15px var(--sd-gutter); font-size:.94rem; }
-.product-cover h1 { font-size: clamp(3.1rem,6.1vw,6.75rem); }
+.product-cover h1 { font-size: clamp(2rem,14.4cqi,6.2rem); }
 .product-cover + .feature-spread { padding-bottom:0; }
 @media(max-width:850px) {
   .portfolio-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -80,6 +83,7 @@
   .reading-block,.feature-spread,.heritage-block { gap:24px; }
 }
 @media(max-width:520px) {
+  .portfolio-group h2,.reading-block h2 { font-size:clamp(2rem,9.3vw,2.5rem); }
   .portfolio-grid { grid-template-columns:1fr; }
   .designer-profile { grid-template-columns: minmax(66px,27%) minmax(0,1fr); align-items:center; gap:18px; }
   .portraits { grid-row:auto; }

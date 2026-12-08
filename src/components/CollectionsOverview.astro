@@ -1,4 +1,5 @@
 ---
+import DisplayTitle from "./DisplayTitle.astro";
 import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
 import { catalogue, sections } from "../data/catalogue";
 import "../styles/editorial.css";
@@ -9,7 +10,7 @@ const de = lang === "de";
 <div class="journal">
   <header class="journal-cover">
     <div>
-      <h1>{de ? "Kollektionen" : "Collections"}</h1>
+      <DisplayTitle as="h1" lead={de ? "Unsere" : "Our"} stacked>{de ? "Kollektionen" : "collections"}</DisplayTitle>
       <p>{de ? "Welche Form passt zu Ihrer Küche? Ein schmaler Rand lässt dem Gericht die ganze Fläche. Eine breite Fahne rückt eine einzelne Zutat ins Zentrum. Hier beginnt die Auswahl für Ihren Tisch." : "Which shape suits your kitchen? A narrow rim leaves the whole plate to the food. A wide one can bring a single ingredient into focus. Find the pieces for your table."}</p>
     </div>
     <img src="/images/editorial/create-detail.webp" width="850" height="850" fetchpriority="high" alt={de ? "Ein gedeckter Tisch mit unterschiedlich angerichteten Speisen auf CREATE." : "A table set with different dishes on CREATE porcelain."} />

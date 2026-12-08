@@ -1,0 +1,9 @@
+---
+interface Props {
+  as?: "h1" | "h2";
+  lead: string;
+  stacked?: boolean;
+}
+const { as: Heading = "h2", lead, stacked = false } = Astro.props;
+---
+<Heading class:list={["display-title", { "display-title--stacked": stacked }]}><span class="type-accent">{lead}</span>{" "}<slot /></Heading>

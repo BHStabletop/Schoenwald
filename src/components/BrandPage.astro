@@ -1,4 +1,5 @@
 ---
+import DisplayTitle from "./DisplayTitle.astro";
 import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
 import "../styles/editorial.css";
 
@@ -8,13 +9,17 @@ const de = lang === "de";
 <article class="journal">
   <header class="journal-cover brand-cover">
     <div>
-      <h1>{de ? "Über die Marke" : "About the brand"}</h1>
+      <DisplayTitle as="h1" lead={de ? "Über die" : "About the"}>{de ? "Marke" : "brand"}</DisplayTitle>
       <p>{de ? "1879 in Schönwald, Oberfranken, beginnt die Geschichte unseres Porzellans. Heute steht es auf den Tischen von Restaurants und Hotels, die ihren Gästen schon mit dem ersten Gedeck etwas über sich erzählen." : "Our porcelain story began in Schönwald, Upper Franconia, in 1879. Today our pieces sit on restaurant and hotel tables where the very first place setting tells guests something about their hosts."}</p>
     </div>
     <img src="/images/editorial/werkstatt.webp" width="900" height="900" fetchpriority="high" alt={de ? "Eine Tasse wird in der Werkstatt von Hand mit einem Schwamm nachbearbeitet." : "Hands finish a porcelain cup with a sponge in the workshop."} />
   </header>
   <section class="reading-block journal-inset">
-    <h2>{de ? "Der Tisch gehört zum Raum." : "The table is part of the room."}</h2>
+    <DisplayTitle lead={de ? "Zu Hause in internationalen" : "At home in international signature"} stacked>
+      <span class="type-line">Restaurants,</span>{" "}
+      <span class="type-line">Hotels <span class="type-accent">{de ? "und" : "and"}</span></span>{" "}
+      <span class="type-line">{de ? "Destinationen" : "destinations"}</span>
+    </DisplayTitle>
     <div>
       <p>{de ? "Am Fenster fällt Licht auf die Glasur. Auf dunklem Holz wirkt das Weiß einer Tasse anders als auf Leinen. Gastgeber wählen Porzellan mit demselben Blick wie einen Stoff oder eine Leuchte. Was die Gäste später in der Hand halten, gehört von Anfang an zum Entwurf des Hauses." : "Window light falls on the glaze. A white cup looks different on dark timber than it does on linen. Hosts choose porcelain with the same eye they bring to a fabric or a light fitting. What guests will hold in their hands is part of the design of the room from the start."}</p>
       <a class="text-link" href={getLocalizedPath("/kollektionen/",lang)}>{de ? "Die Kollektionen ansehen" : "Explore the collections"} <span aria-hidden="true">→</span></a>
@@ -27,13 +32,13 @@ const de = lang === "de";
   <section class="feature-spread journal-inset">
     <img src="/images/editorial/kontrolle.webp" width="900" height="900" loading="lazy" alt={de ? "Behandschuhte Hände prüfen einen fertigen Porzellanteller." : "Gloved hands inspect a finished porcelain plate."} />
     <div>
-      <h2>{de ? "Stück für Stück" : "Piece by piece"}</h2>
+      <DisplayTitle lead={de ? "Von Hand" : "Finished"} stacked>{de ? "vollendet" : "by hand"}</DisplayTitle>
       <p>{de ? "Noch vor dem Brand wird die Oberfläche von Hand nachgearbeitet. Nach dem Brennen folgt die Prüfung jedes einzelnen Stücks. Im Restaurant zeigt sich diese Sorgfalt jeden Tag aufs Neue, beim Eindecken, Servieren und Abräumen." : "Before firing, hands finish the surface. Once the pieces leave the kiln, each is inspected individually. In the restaurant that care comes into play every day, as tables are laid, dishes served and plates cleared."}</p>
     </div>
   </section>
   <section class="heritage-block journal-inset">
     <div>
-      <h2>{de ? "Eine Form seit 1936" : "A shape from 1936"}</h2>
+      <DisplayTitle lead={de ? "Eine Form seit" : "A shape from"}>{de ? "1936" : "1936"}</DisplayTitle>
       <p>{de ? "Hermann Gretsch zeichnete FORM 98 als zusammenhängendes Hotelgeschirr. Jahrzehnte später hat Ellen Harbo mit dem Dekor MOMENTS diese Stücke neu betrachtet. Die Kontur bleibt vertraut, die Zeichnung auf dem Porzellan verändert den Tisch." : "Hermann Gretsch drew FORM 98 as a coordinated set of hotel tableware. Decades later, Ellen Harbo revisited the pieces with her MOMENTS decor. The outline remains familiar while the drawing on the porcelain changes the table."}</p>
       <a class="text-link" href={getLocalizedPath("/designer/",lang)+"#ellen-harbo"}>{de ? "Ellen Harbos Entwurf" : "Ellen Harbo’s design"} <span aria-hidden="true">→</span></a>
     </div>

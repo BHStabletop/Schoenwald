@@ -1,4 +1,5 @@
 ---
+import DisplayTitle from "./DisplayTitle.astro";
 import { catalogue, designers } from "../data/catalogue";
 import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
 import "../styles/editorial.css";
@@ -9,7 +10,7 @@ const de = lang === "de";
 <article class="journal">
   <header class="journal-cover designer-cover">
     <div>
-      <h1>{de ? "Designer" : "Designers"}</h1>
+      <DisplayTitle as="h1" lead={de ? "Unsere" : "Meet our"}>{de ? "Designer" : "designers"}</DisplayTitle>
       <p>{de ? "Wer zeichnet den Rand einer Tasse? Wer gibt einem Teller seine Kontur? Im Atelier von Schönwald treffen die Erfahrung mit Porzellan und die Handschriften unterschiedlicher Designer aufeinander." : "Who draws the lip of a cup or gives a plate its outline? In the Schönwald studio, experience in porcelain meets the individual hands of the designers."}</p>
     </div>
     <img src="/images/editorial/atelier.webp" width="943" height="1100" fetchpriority="high" alt={de ? "Im Atelier betrachtet das Designteam gemeinsam Gedecke und Porzellanformen." : "The design team examines porcelain and place settings in the studio."} />
