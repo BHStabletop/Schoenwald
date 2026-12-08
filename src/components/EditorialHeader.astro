@@ -4,24 +4,30 @@ import LanguageSwitch from "./LanguageSwitch.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+interface Props { overlay?: boolean }
+const { overlay = false } = Astro.props;
+const path = (value: string) => getLocalizedPath(value, lang);
+const current = Astro.url.pathname.replace(/\/$/,"");
+const isCurrent = (href: string) => current === href.replace(/\/$/,"");
 const links = [
-  { href: "#kollektionen", title: t("nav.collections") },
-  { href: "#design", title: "Design" },
-  { href: "#kontakt", title: t("nav.contact") },
+  { href: path("/kollektionen/"), title: t("nav.collections") },
+  { href: path("/ueber-die-marke/"), title: t("nav.about") },
+  { href: path("/designer/"), title: t("nav.designers") },
+  { href: path("/#kontakt"), title: t("nav.contact") },
 ];
 ---
 
-<header class="sd-header">
+<header class:list={["sd-header", { overlay }]}>
   <a class="wordmark" href={getLocalizedPath("/", lang)}>
-    <img src="/images/editorial/schoenwald-germany.png" width="498" height="110" alt="SCHÖNWALD Germany" />
+    <img src={overlay ? "/images/editorial/schoenwald-germany.png" : "/images/editorial/schoenwald-ink.png"} width="498" height="110" alt="SCHÖNWALD Germany" />
   </a>
   <nav class="desktop" aria-label={t("nav.main")}>
-    {links.map(({href, title}) => <a href={href}>{title}</a>)}
+    {links.map(({href, title}) => <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>{title}</a>)}
   </nav>
   <LanguageSwitch />
   <details class="mobile">
     <summary aria-label={t("nav.menu")}><span></span><span></span></summary>
-    <nav aria-label={t("nav.main")}>{links.map(({href, title}) => <a href={href}>{title}</a>)}</nav>
+    <nav aria-label={t("nav.main")}>{links.map(({href, title}) => <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>{title}</a>)}</nav>
   </details>
 </header>
 <style>
@@ -31,23 +37,25 @@ const links = [
     grid-template-areas:"menu logo language";
     align-items:center;
     padding:18px var(--sd-gutter);
-    background:var(--sd-ink);
-    color:var(--sd-paper);
+    color:var(--sd-ink);
     position:relative;
+    background:var(--sd-paper);
     z-index:5;
   }
+  .sd-header.overlay { position:absolute; inset:0 0 auto; background:transparent; color:var(--sd-paper); }
   .desktop,.mobile { grid-area:menu; justify-self:start; }
   .sd-header :global(.pg-lang) { grid-area:language; justify-self:end; }
   .wordmark { display:block; grid-area:logo; justify-self:center; }
   .wordmark img { width:clamp(136px,12.4vw,188px); height:auto; }
-  nav { display:flex; align-items:center; gap:clamp(22px,3vw,54px); }
+  nav { display:flex; align-items:center; gap:clamp(14px,1.65vw,34px); }
   nav a { font-size:.94rem; font-weight:500; text-decoration:none; padding-block:8px; }
-  nav a:hover { text-decoration:underline; text-underline-offset:5px; }
-  .sd-header :global(.pg-lang a) { color:var(--sd-sand); padding-block:8px; }
-  .sd-header :global(.pg-lang a.is-active) { color:var(--sd-paper); opacity:1; text-decoration:underline; text-underline-offset:4px; }
-  .sd-header :global(.pg-lang span) { color:var(--sd-paper); }
+  nav a:hover, nav a[aria-current="page"] { text-decoration:underline; text-underline-offset:5px; }
+  .sd-header.overlay :global(.pg-lang a) { color:var(--sd-sand); padding-block:8px; }
+  .sd-header.overlay :global(.pg-lang a.is-active) { color:var(--sd-paper); opacity:1; text-decoration:underline; text-underline-offset:4px; }
+  .sd-header.overlay :global(.pg-lang span) { color:var(--sd-paper); }
+  .sd-header :global(.pg-lang a.is-active) { text-decoration:underline; text-underline-offset:4px; }
   .mobile { display:none; }
-  @media(max-width:820px) {
+  @media(max-width:1040px) {
     .sd-header { padding-block:12px; }
     .desktop { display:none; }
     .mobile { display:block; }
@@ -56,7 +64,7 @@ const links = [
     summary span { width:25px;height:1.5px;background:currentColor; }
     details[open] summary span:first-child { transform:translateY(3.75px) rotate(45deg); }
     details[open] summary span:last-child { transform:translateY(-3.75px) rotate(-45deg); }
-    .mobile nav { position:absolute; inset:100% 0 auto; align-items:stretch; flex-direction:column; gap:0; background:var(--sd-ink); padding:12px var(--sd-gutter) 26px; border-top:1px solid var(--sd-clay); }
+    .mobile nav { position:absolute; inset:100% 0 auto; align-items:stretch; flex-direction:column; gap:0; background:var(--sd-ink); color:var(--sd-paper); padding:12px var(--sd-gutter) 26px; border-top:1px solid var(--sd-clay); }
     .mobile nav a { padding-block:12px; }
   }
 </style>

@@ -1,0 +1,34 @@
+---
+import { catalogue, designers } from "../data/catalogue";
+import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
+import "../styles/editorial.css";
+
+interface Props { item: typeof catalogue[number] }
+const { item } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const de = lang === "de";
+const base = getLocalizedPath("/kollektionen/", lang);
+const author = designers.find(person => person.id === item.designer);
+const hasProductRange = ["kumo", "delight-vibes", "allure"].includes(item.slug);
+const catalogueUrl = "https://www.bhs-tabletop.com/" + (de ? "de-de" : "en-en") + "/schoenwald/";
+---
+<article class="journal">
+  <header class="journal-cover product-cover">
+    <div>
+      <a class="back-link" href={base+"#"+item.section}>← {de ? "Kollektionen" : "Collections"}</a>
+      <h1>{item.name}</h1>
+      <p>{item.lead[lang]}</p>
+    </div>
+    <img src={"/images/editorial/"+item.slug+".webp"} width="810" height="900" alt={item.name} fetchpriority="high" />
+  </header>
+  <section class="feature-spread journal-inset">
+    <img src={"/images/editorial/"+item.slug+"-detail.webp"} width="810" height="900" loading="lazy" alt={de ? item.name+" im Detail" : item.name+" in detail"} />
+    <div>
+      <h2>{de ? "Am Tisch" : "At the table"}</h2>
+      <p>{item.story[lang]}</p>
+      {author && <a class="text-link" href={getLocalizedPath("/designer/", lang)+"#"+author.id}>Design · {author.name} <span aria-hidden="true">→</span></a>}
+      {hasProductRange && <a class="text-link" href={catalogueUrl+item.slug+"/"}>{de ? "Zum Produktsortiment" : "View the product range"} <span aria-hidden="true">↗</span></a>}
+      <a class="text-link" href={getLocalizedPath("/#kontakt",lang)}>{de ? "Zu "+item.name+" beraten lassen" : "Enquire about "+item.name} <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</article>

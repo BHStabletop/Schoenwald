@@ -1,104 +1,34 @@
 ---
 import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
-import { collections } from "../data/collections";
-import { overview } from "../data/overview";
-import PageHero from "./PageHero.astro";
-import Split from "./Split.astro";
+import { catalogue, sections } from "../data/catalogue";
+import "../styles/editorial.css";
 
 const lang = getLangFromUrl(Astro.url);
-const path = (p: string) => getLocalizedPath(p, lang);
+const de = lang === "de";
 ---
-
-<PageHero title={overview.title[lang]} image={overview.heroImage} />
-
-<section class="pg-section pg-ov-intro">
-  <h2>{overview.heading[lang]}</h2>
-  <p class="pg-lead">{overview.body[lang]}</p>
-</section>
-
-{
-  collections.map((c, i) => (
-    <Split heading={c.name} side={i % 2 === 0 ? "left" : "right"} bleed align="center">
-      <a
-        class:list={["pg-ov-item", i % 2 === 0 ? "pg-ov-item--left" : "pg-ov-item--right"]}
-        href={path(`/kollektionen/${c.slug}`)}
-        aria-label={`${overview.openCollection[lang]} ${c.name}`}
-      >
-        <span class="pg-ov-item__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-        <img src={overview.images[c.slug]} alt="" loading="lazy" />
-      </a>
-    </Split>
-  ))
-}
-
-<style>
-  .pg-ov-intro {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: clamp(24px, 3vw, 44px);
-    padding-inline: 20px;
-    padding-top: clamp(72px, 12vw, 182px);
-    padding-bottom: clamp(24px, 3vw, 44px);
-  }
-  .pg-ov-intro h2 {
-    margin: 0;
-    font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
-    line-height: 1.05;
-  }
-  .pg-ov-intro .pg-lead {
-    max-width: 619px;
-  }
-
-  .pg-ov-item {
-    position: relative;
-    display: block;
-    text-decoration: none;
-    margin-block: clamp(40px, 5vw, 70px);
-  }
-  .pg-ov-item img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1030 / 454;
-    object-fit: cover;
-    background: var(--color-surface);
-  }
-  .pg-ov-item__num {
-    position: absolute;
-    top: clamp(-105px, -7.3vw, -40px);
-    z-index: 1;
-    font-family: var(--font-display-stack);
-    font-weight: 350;
-    font-size: clamp(5rem, 13.9vw, 12.5rem);
-    line-height: 1;
-    color: rgba(255, 255, 255, 0.5);
-    pointer-events: none;
-  }
-  .pg-ov-item--left .pg-ov-item__num {
-    left: clamp(-40px, -2.8vw, -10px);
-  }
-  .pg-ov-item--right .pg-ov-item__num {
-    right: clamp(-10px, -0.7vw, 0px);
-    left: auto;
-  }
-  .pg-ov-item:hover img {
-    filter: brightness(1.08);
-  }
-  .pg-ov-item:focus-visible {
-    outline: 3px solid var(--color-accent);
-    outline-offset: 6px;
-  }
-
-  @media (max-width: 820px) {
-    .pg-ov-item--left .pg-ov-item__num {
-      left: 0;
-    }
-    .pg-ov-item--right .pg-ov-item__num {
-      right: 20px;
-    }
-    .pg-ov-item__num {
-      top: -48px;
-    }
-  }
-</style>
+<div class="journal">
+  <header class="journal-cover">
+    <div>
+      <h1>{de ? "Kollektionen" : "Collections"}</h1>
+      <p>{de ? "Welche Form passt zu Ihrer Küche? Ein schmaler Rand lässt dem Gericht die ganze Fläche. Eine breite Fahne rückt eine einzelne Zutat ins Zentrum. Hier beginnt die Auswahl für Ihren Tisch." : "Which shape suits your kitchen? A narrow rim leaves the whole plate to the food. A wide one can bring a single ingredient into focus. Find the pieces for your table."}</p>
+    </div>
+    <img src="/images/editorial/create-detail.webp" width="850" height="850" fetchpriority="high" alt={de ? "Ein gedeckter Tisch mit unterschiedlich angerichteten Speisen auf CREATE." : "A table set with different dishes on CREATE porcelain."} />
+  </header>
+  <div class="journal-inset">
+    <nav class="chapter-nav" aria-label={de ? "Kollektionen nach Stil" : "Collections by style"}>
+      {sections.map(section => <a href={"#"+section.id}>{section.label[lang]}</a>)}
+    </nav>
+    {sections.map(section => <section id={section.id} class="portfolio-group">
+      <h2>{section.label[lang]}</h2>
+      <div class="portfolio-grid">
+        {catalogue.filter(item => item.section === section.id).map(item =>
+          <a class="folio" href={getLocalizedPath("/kollektionen/"+item.slug+"/", lang)}>
+            <img src={"/images/editorial/"+item.slug+".webp"} alt="" loading="lazy" width="720" height="790" />
+            <h3>{item.name}<span aria-hidden="true">↗</span></h3>
+            <p>{item.lead[lang]}</p>
+          </a>)}
+      </div>
+    </section>)}
+    <a class="text-link range-link" href={"https://www.bhs-tabletop.com/"+(de ? "de-de" : "en-en")+"/schoenwald/"}>{de ? "Zum Schönwald-Sortiment bei BHS tabletop" : "Explore the Schönwald range at BHS tabletop"} <span aria-hidden="true">↗</span></a>
+  </div>
+</div>

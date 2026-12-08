@@ -1,11 +1,13 @@
 ---
-import { getLangFromUrl } from "../i18n/ui";
+import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
 import { INSTAGRAM_URL } from "../consts";
 import FeedWall from "./FeedWall.astro";
 import "../styles/home.css";
 
-const de = getLangFromUrl(Astro.url) === "de";
-const base = "https://www.bhs-tabletop.com/" + (de ? "de-de" : "en-en") + "/schoenwald/";
+const lang = getLangFromUrl(Astro.url);
+const de = lang === "de";
+const path = (value: string) => getLocalizedPath(value,lang);
+const base = path("/kollektionen/");
 const img = "/images/editorial/";
 const collections = [
   { name: "KUMO", slug: "kumo", width: 728,
@@ -23,9 +25,17 @@ const collections = [
     <div class="moment__content">
       <h1><img src={img+"shape-the-moment.png"} width="2003" height="474" alt="Shape the moment." /></h1>
       <div class="moment__intro">
-        <p>{de ? "Porzellan für Restaurants und Hotels mit eigener Handschrift. Seit 1879 in Schönwald." : "Porcelain for restaurants and hotels with a signature of their own. Since 1879 in Schönwald."}</p>
+        <p>{de ? "Porzellan für Restaurants und Hotels mit eigener Handschrift." : "Porcelain for restaurants and hotels with a signature of their own."}</p>
         <a class="editorial-link" href="#kollektionen"><span>{de ? "Kollektionen entdecken" : "Explore the collections"}</span> <i aria-hidden="true">↓</i></a>
       </div>
+    </div>
+  </section>
+
+  <section class="table-story">
+    <h2>{de ? "Noch bevor der erste Gang kommt." : "Before the first course arrives."}</h2>
+    <div>
+      <p>{de ? "Auf dem Tisch liegt ein einzelner Teller. Sein breiter Rand nimmt das Licht aus dem Raum auf. Daneben ein Glas, eine gefaltete Serviette. Noch ist nichts serviert, und schon hat der Gast einen Eindruck vom Haus." : "A single plate waits on the table. Its broad rim catches the light from the room. Beside it sit a glass and a folded napkin. The guest already has a sense of the house, before a dish has left the kitchen."}</p>
+      <p>{de ? "Für diesen ersten Eindruck entwirft Schönwald Porzellan. Manche Formen geben einer kleinen Vorspeise viel weißen Raum. Andere bringen mit einer petrolblauen Glasur Farbe bis an den Rand." : "Schönwald designs porcelain with that first impression in mind. Some shapes give a small starter a generous stretch of white. Others bring a petrol-blue glaze right to the edge."}</p>
     </div>
   </section>
 
@@ -46,7 +56,7 @@ const collections = [
   <section class="service">
     <div class="service__copy">
       <h2>{de ? "Der Moment am Tisch" : "The moment at the table"}</h2>
-      <p>{de ? "Eine Tasse, mit beiden Händen gereicht. Über dem weißen Rand leuchten rosa Blüten auf goldener Brühe." : "A cup offered with both hands. Just above the white rim, pink petals float on a golden broth."}</p>
+      <p>{de ? "Eine Tasse, mit beiden Händen gereicht. In der goldenen Brühe schwimmen rosa Blüten. Beim Absetzen fällt das Licht auf den weißen Rand. Für einen Augenblick sind Geschirr, Gericht und die Geste des Service eins." : "A cup offered with both hands. Pink petals float on golden broth. As the cup is set down, light catches its white rim. For a moment, the porcelain, the dish and the gesture of service come together."}</p>
     </div>
     <img src={img+"service.webp"} width="1560" height="916" loading="lazy"
       alt={de ? "Zwei Hände halten die Untertasse. In der weißen Tasse schwimmen Blüten auf einer Brühe." : "Two hands hold the saucer. Flower petals float on broth in the white cup."} />
@@ -58,7 +68,17 @@ const collections = [
     <div class="studio__copy">
       <h2>{de ? "Die Form trägt eine Handschrift." : "Every form has a signature."}</h2>
       <p>{de ? "Bei KUMO lässt Claudia Schoemig die Kontur einer Schale weich auslaufen. Carsten Gollnick gibt ALLURE eine facettierte Fahne, auf der das Licht von Fläche zu Fläche wandert." : "For KUMO, Claudia Schoemig lets the outline of a bowl fall into a soft curve. Carsten Gollnick gives ALLURE a faceted rim that carries light from one plane to the next."}</p>
-      <a class="editorial-link" href={base+"kumo/"}><span>{de ? "KUMO ansehen" : "Discover KUMO"}</span> <i aria-hidden="true">↗</i></a>
+      <a class="editorial-link" href={path("/designer/")}><span>{de ? "Die Designer kennenlernen" : "Meet the designers"}</span> <i aria-hidden="true">↗</i></a>
+    </div>
+  </section>
+
+  <section class="origins">
+    <img src={img+"brennofen.webp"} width="1400" height="930" loading="lazy"
+      alt={de ? "Porzellanteller stehen in Reihen vor der Glut des Brennofens." : "Rows of porcelain plates in front of the glowing kiln."} />
+    <div>
+      <h2>{de ? "Aus Schönwald. Seit 1879." : "From Schönwald. Since 1879."}</h2>
+      <p>{de ? "Was später auf einer weißen Tischdecke steht, geht hier durchs Feuer. Im Brennofen gewinnt der Scherben seine Härte. Danach wird jeder Teller von Hand geprüft, bevor er seinen Platz im Restaurant findet." : "Before a plate reaches the white tablecloth, it passes through fire. In the kiln the porcelain gains its hardness. Each plate is then inspected by hand before it finds its place in a restaurant."}</p>
+      <a class="editorial-link" href={path("/ueber-die-marke/")}><span>{de ? "Über die Marke" : "About the brand"}</span> <i aria-hidden="true">→</i></a>
     </div>
   </section>
 

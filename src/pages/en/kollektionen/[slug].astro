@@ -1,15 +1,13 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
-import CollectionPage from "../../../components/CollectionPage.astro";
-import { collections } from "../../../data/collections";
+import CollectionFeature from "../../../components/CollectionFeature.astro";
+import { catalogue } from "../../../data/catalogue";
 
 export function getStaticPaths() {
-  return collections.map((collection) => ({ params: { slug: collection.slug }, props: { collection } }));
+  return catalogue.map(item => ({ params: { slug: item.slug }, props: { item } }));
 }
-
-const { collection } = Astro.props;
+const { item } = Astro.props;
 ---
-
-<Layout title={`${collection.name} | SCHÖNWALD`} description={collection.intro.en}>
-  <CollectionPage collection={collection} />
+<Layout title={item.name + " | SCHÖNWALD"} description={item.lead.en}>
+  <CollectionFeature item={item} />
 </Layout>

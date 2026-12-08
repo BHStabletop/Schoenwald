@@ -1,15 +1,14 @@
 ---
-import { getLangFromUrl, defaultLang } from "../i18n/ui";
+import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
 
 // Basis-Pfad ohne Sprach-Präfix ermitteln
-const base = Astro.url.pathname.replace(/^\/en/, "") || "/";
-const dePath = base;
-const enPath = base === "/" ? "/en" : `/en${base}`;
+const dePath = getLocalizedPath(Astro.url.pathname, "de");
+const enPath = getLocalizedPath(Astro.url.pathname, "en");
 ---
 
-<div class="pg-lang" aria-label="Sprache wählen">
+<div class="pg-lang" aria-label={lang === "de" ? "Sprache wählen" : "Choose language"}>
   <a href={dePath} class={lang === "de" ? "is-active" : ""} hreflang="de">DE</a>
   <span aria-hidden="true">/</span>
   <a href={enPath} class={lang === "en" ? "is-active" : ""} hreflang="en">EN</a>
