@@ -15,6 +15,13 @@ const de = lang === "de";
 const path = (value: string) => getLocalizedPath(value,lang);
 const base = path("/kollektionen/");
 const img = "/images/editorial/";
+const designAwards = [
+  { file: "german-design-award-2027", label: "German Design Award Winner 2027", width: 304 },
+  { file: "german-design-award-2020", label: "German Design Award Winner 2020", width: 304 },
+  { file: "german-design-award-2017", label: "German Design Award Special 2017", width: 304 },
+  { file: "red-dot", label: "Red Dot", width: 111 },
+  { file: "tableware-international-2026", label: "Tableware International Awards of Excellence 2026, Winner Fine Dinnerware", width: 189 },
+];
 const featured = [
   { name: "KUMO", slug: "kumo",
     line: de ? "Sanft gerundet. Feines Noble China." : "Soft curves in fine Noble China." },
@@ -80,6 +87,11 @@ const collections = [
     <div class="studio__copy">
       <DisplayTitle lead={de ? "Entwürfe mit" : "Designs with a"} stacked>{de ? "Handschrift" : "signature"}</DisplayTitle>
       <p>{de ? "Wie liegt die Tasse in der Hand? Wie sitzt sie auf der Untertasse? Im Atelier prüft das Team solche Details am Porzellan selbst, vom ersten Entwurf bis zur fertigen Form." : "How does the cup feel in the hand? How does it sit on its saucer? In the studio, the team works through these details with the porcelain in hand, from the first design to the finished piece."}</p>
+      <ul class="studio__awards" role="list" aria-label={de ? "Designauszeichnungen" : "Design awards"}>
+        {designAwards.map(award => <li>
+          <img src={img+"awards/"+award.file+".webp"} alt={award.label} lang="en" width={award.width} height="184" loading="lazy" />
+        </li>)}
+      </ul>
       <a class="editorial-link" href={path("/designer/")}><span>{de ? "Die Designer kennenlernen" : "Meet the designers"}</span> <i aria-hidden="true">↗</i></a>
     </div>
   </section>
