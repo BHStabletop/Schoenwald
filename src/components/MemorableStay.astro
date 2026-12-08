@@ -1,0 +1,78 @@
+---
+import DisplayTitle from "./DisplayTitle.astro";
+import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
+
+const lang = getLangFromUrl(Astro.url);
+const de = lang === "de";
+---
+
+<section id="memorable-stay" class="stay" aria-label="JW Marriott Madrid">
+  <div class="stay__feature">
+    <header lang="en">
+      <DisplayTitle lead="Made for a" stacked>Memorable Stay</DisplayTitle>
+    </header>
+    <img class="stay__chef" src="/images/editorial/madrid-chef.webp" width="507" height="627" loading="lazy"
+      alt={de ? "Ein Koch in weißer Jacke hält einen Teller mit grün gestreiftem Rand." : "A chef in a white jacket holds a plate with fine green stripes around its rim."} />
+    <img class="stay__logo" src="/images/editorial/madrid-wordmark.png" width="186" height="89" loading="lazy" alt="JW Marriott Madrid" />
+    <p>{de ? "Im JW Marriott Madrid rahmen feine grüne Linien das Gericht auf dem Teller des Küchenchefs. Beim Dessert zieht sich eine goldene Welle um die kleinen Törtchen mit Beeren." : "At JW Marriott Madrid, fine green lines frame the chef’s dish. At dessert, a gold wave circles two small berry pastries."}</p>
+  </div>
+  <div class="stay__gallery">
+    <figure class="stay__room">
+      <img src="/images/editorial/madrid-restaurant.webp" width="507" height="703" loading="lazy"
+        alt={de ? "Ein gedeckter Tisch für zwei vor dem verspiegelten Eingang zum Restaurant." : "A table set for two in front of the restaurant’s mirrored entrance."} />
+      <figcaption>
+        <a class="editorial-link" href={getLocalizedPath("/kollektionen/moments/", lang)}>
+          <span>{de ? "Serviert auf MOMENTS" : "Composed on MOMENTS"}</span><i aria-hidden="true">→</i>
+        </a>
+        <small>{de ? "Fotos" : "Photography"} · JW Marriott Madrid</small>
+      </figcaption>
+    </figure>
+    <div class="stay__details">
+      <img src="/images/editorial/madrid-dessert.webp" width="377" height="355" loading="lazy"
+        alt={de ? "Zwei Törtchen mit Beeren auf einem weiß-goldenen Dessertteller, von oben gesehen." : "Two berry pastries on a white and gold dessert plate, seen from above."} />
+      <img src="/images/editorial/madrid-table.webp" width="377" height="480" loading="lazy"
+        alt={de ? "Ein Gast hält einen kleinen Sandwichwürfel über einem Teller mit goldenem Wellenrand." : "A guest holds a small sandwich above a plate with a wavy gold rim."} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .stay { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--sd-paper); }
+  .stay__feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(40px, 4.8vw, 88px) clamp(20px, 3vw, 64px);
+    text-align: center;
+    background: var(--sd-secondary);
+  }
+  .stay__feature :global(.display-title) { font-size: clamp(2.35rem, 4.55vw, 5.3rem); }
+  .stay__feature :global(.type-accent) { margin-inline: auto; }
+  .stay__chef { width: min(60%, 420px); height: auto; margin-block: clamp(24px, 3vw, 52px); }
+  .stay__logo { width: clamp(108px, 8.6vw, 150px); height: auto; }
+  .stay__feature p { max-width: 39ch; margin-top: clamp(16px, 1.6vw, 27px); }
+  .stay__gallery {
+    align-self: center;
+    width: 100%;
+    max-width: 980px;
+    justify-self: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(16px, 2.8vw, 56px);
+    align-items: start;
+    padding: clamp(32px, 4.2vw, 76px) clamp(20px, 3.4vw, 68px);
+  }
+  .stay__gallery img { width: 100%; height: auto; }
+  .stay__room { margin: 0; }
+  .stay__room figcaption { margin-top: clamp(8px, 1.4vw, 24px); }
+  .stay__room a span { text-decoration: underline; text-underline-offset: .23em; }
+  .stay__room small { display: block; font-size: .75rem; }
+  .stay__details { display: grid; gap: clamp(18px, 2.8vw, 52px); padding-top: clamp(20px, 3.5vw, 66px); }
+  @media (max-width: 760px) {
+    .stay { grid-template-columns: 1fr; }
+    .stay__feature :global(.display-title) { font-size: clamp(2rem, 8.8vw, 3.7rem); }
+    .stay__chef { width: min(70%, 330px); }
+    .stay__gallery { max-width: 620px; }
+  }
+</style>

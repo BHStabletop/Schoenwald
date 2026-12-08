@@ -1,7 +1,7 @@
 ---
 import Slider from "./Slider.astro";
 import ReferenceStories from "./ReferenceStories.astro";
-import CollectionSpotlight from "./CollectionSpotlight.astro";
+import MemorableStay from "./MemorableStay.astro";
 import { catalogue } from "../data/catalogue";
 import DisplayTitle from "./DisplayTitle.astro";
 import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
@@ -14,14 +14,13 @@ const de = lang === "de";
 const path = (value: string) => getLocalizedPath(value,lang);
 const base = path("/kollektionen/");
 const img = "/images/editorial/";
-const kumo = catalogue.find(item => item.slug === "kumo");
 const featured = [
+  { name: "KUMO", slug: "kumo",
+    line: de ? "Sanft gerundet. Feines Noble China." : "Soft curves in fine Noble China." },
   { name: "DELIGHT VIBES", slug: "delight-vibes",
     line: de ? "Feine Relieflinien fangen das Licht." : "Fine lines in relief catch the light." },
   { name: "ALLURE", slug: "allure",
     line: de ? "Facetten in warmem BoneWhite." : "Faceted edges in warm BoneWhite." },
-  { name: "KUMO", slug: "kumo",
-    line: de ? "Sanft gerundet. Feines Noble China." : "Soft curves in fine Noble China." },
 ];
 const collections = [
   ...featured,
@@ -43,7 +42,8 @@ const collections = [
     </div>
   </section>
 
-  <section class="table-story">
+  <section id="kollektionen" class="selection" aria-label={de ? "Kollektionen" : "Collections"}>
+    <header class="table-story">
       <DisplayTitle lead={de ? "Noch vor dem" : "Before the"} stacked>{de ? "ersten Gang" : "first course"}</DisplayTitle>
       <p>{de ? "Bei SCHÖNWALD erzählt jeder Tisch eine Geschichte. Seit 1879 im Handwerk verwurzelt, sind unsere Kollektionen an den schönsten Orten der Welt zu Hause und prägen dort angesagte Adressen. Ihr unverwechselbares Design gibt jedem Konzept eine eigene Identität und schafft Momente, die bleiben." : "At SCHÖNWALD, every table tells a story. Rooted in craftsmanship since 1879, our collections are at home in some of the world’s most beautiful places, shaping the character of sought-after restaurants and hotels. Their distinctive design gives each concept an identity of its own and creates moments that stay with guests."}</p>
       <ul class="table-story__proofs" role="list">
@@ -51,25 +51,7 @@ const collections = [
         <li><a href={base+"kumo/#design-award"}>{de ? "German Design Award 2027 für KUMO" : "German Design Award 2027 for KUMO"}</a></li>
         <li>{de ? "Zu Hause in Design-Hotels weltweit" : "At home in design hotels worldwide"}</li>
       </ul>
-  </section>
-
-  {kumo?.award && <section id="kumo-award" class="award-feature" aria-labelledby="kumo-award-title">
-    <div class="award-feature__copy">
-      <p class="award-feature__prize" lang="en">{kumo.award.name}</p>
-      <h2 id="kumo-award-title">KUMO</h2>
-      <p>{de ? "Die ersten Entwürfe hießen „Clouds“. Aus Claudia Schoemigs Experimenten mit flüssigem Porzellan entstand eine Kollektion mit den weichen Konturen einer Wolke. Die Jury kürte KUMO zum „Winner“ in der Kategorie Tabletop." : "The first designs were called “Clouds”. Working with liquid porcelain, Claudia Schoemig shaped a collection with the soft contours of a cloud. The jury named KUMO a Winner in the Tabletop category."}</p>
-      <div class="award-feature__links">
-        <a class="editorial-link" href={kumo.award.article[lang]}><span>{de ? "Die Geschichte hinter KUMO" : "The story behind KUMO"}</span><i aria-hidden="true">↗</i></a>
-        <a class="editorial-link" href={base+"kumo/"}><span>{de ? "Zur Kollektion" : "Explore KUMO"}</span><i aria-hidden="true">→</i></a>
-      </div>
-    </div>
-    <img src={img+"kumo-award-2027.webp"} width="1400" height="700" loading="lazy"
-      alt={de ? "Das Signet „German Design Award Winner 2027“ auf einem Arrangement aus weißen KUMO-Tellern und Schalen." : "The German Design Award Winner 2027 mark over an arrangement of white KUMO plates and bowls."} />
-  </section>}
-
-  <CollectionSpotlight />
-
-  <section id="kollektionen" class="selection" aria-label={de ? "Kollektionen" : "Collections"}>
+    </header>
     <Slider variant="collections" label={de ? "Kollektionen" : "Collections"}>
       {collections.map(c => <a class="collection" href={base+c.slug+"/"}>
         <div class="collection__photo"><img src={img+c.slug+".webp"} alt="" width="728" height="850" loading="lazy" /></div>
@@ -102,6 +84,7 @@ const collections = [
   </section>
 
   <ReferenceStories />
+  <MemorableStay />
 
   <section class="origins">
     <img src={img+"brennofen.webp"} width="1400" height="930" loading="lazy"
