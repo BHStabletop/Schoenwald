@@ -25,18 +25,30 @@ const links = [
   </details>
 </header>
 <style>
-  .sd-header { background:var(--sd-ink); color:var(--sd-paper); display:flex; gap:clamp(20px,4vw,70px); align-items:center; padding: 18px var(--sd-gutter); position:relative; z-index:5; }
-  .wordmark { display:block; margin-right:auto; }
+  .sd-header {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    grid-template-areas:"menu logo language";
+    align-items:center;
+    padding:18px var(--sd-gutter);
+    background:var(--sd-ink);
+    color:var(--sd-paper);
+    position:relative;
+    z-index:5;
+  }
+  .desktop,.mobile { grid-area:menu; justify-self:start; }
+  .sd-header :global(.pg-lang) { grid-area:language; justify-self:end; }
+  .wordmark { display:block; grid-area:logo; justify-self:center; }
   .wordmark img { width:clamp(136px,12.4vw,188px); height:auto; }
   nav { display:flex; align-items:center; gap:clamp(22px,3vw,54px); }
   nav a { font-size:.94rem; font-weight:500; text-decoration:none; padding-block:8px; }
   nav a:hover { text-decoration:underline; text-underline-offset:5px; }
-  .sd-header :global(.pg-lang a) { color:var(--sd-paper); opacity:.72; padding-block:8px; }
+  .sd-header :global(.pg-lang a) { color:var(--sd-sand); padding-block:8px; }
   .sd-header :global(.pg-lang a.is-active) { color:var(--sd-paper); opacity:1; text-decoration:underline; text-underline-offset:4px; }
   .sd-header :global(.pg-lang span) { color:var(--sd-paper); }
   .mobile { display:none; }
-  @media(max-width:680px) {
-    .sd-header { padding-block:12px; gap:18px; }
+  @media(max-width:820px) {
+    .sd-header { padding-block:12px; }
     .desktop { display:none; }
     .mobile { display:block; }
     summary { width:44px;height:44px;display:grid;align-content:center;justify-items:center;gap:6px;cursor:pointer;list-style:none; }
@@ -44,7 +56,7 @@ const links = [
     summary span { width:25px;height:1.5px;background:currentColor; }
     details[open] summary span:first-child { transform:translateY(3.75px) rotate(45deg); }
     details[open] summary span:last-child { transform:translateY(-3.75px) rotate(-45deg); }
-    .mobile nav { position:absolute; inset:100% 0 auto; align-items:stretch; flex-direction:column; gap:0; background:var(--sd-ink); padding:12px var(--sd-gutter) 26px; border-top:1px solid #6b4f48; }
+    .mobile nav { position:absolute; inset:100% 0 auto; align-items:stretch; flex-direction:column; gap:0; background:var(--sd-ink); padding:12px var(--sd-gutter) 26px; border-top:1px solid var(--sd-clay); }
     .mobile nav a { padding-block:12px; }
   }
 </style>

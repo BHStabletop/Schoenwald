@@ -8,21 +8,51 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Albert Sans";
+  src: url("/fonts/albert-sans/italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader/normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader/italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 :root {
+  /* Embedded sRGB swatches in the 2027 SCHÖNWALD catalogue. */
   --sd-paper: #f0eee8;
   --sd-ink: #2e110f;
   --sd-clay: #803d20;
+  --sd-mahogany: #4e1e12;
+  --sd-sand: #ebdacc;
+  --sd-blush: #f5ece5;
+  --sd-rule: #cba688;
+  --sd-grey: #dadada;
   --sd-gutter: clamp(20px,5.6vw,112px);
   --color-ground: var(--sd-paper);
-  --color-surface: #e6dfd5;
+  --color-surface: var(--sd-blush);
   --color-text: var(--sd-ink);
-  --color-text-muted: #634f47;
+  --color-text-muted: var(--sd-mahogany);
   --color-accent: var(--sd-clay);
   --color-accent-contrast: var(--sd-paper);
-  --color-rule: #b6a699;
-  --color-placeholder: #d8cfc4;
+  --color-rule: var(--sd-rule);
+  --color-placeholder: var(--sd-grey);
   --font-sans-stack: "Albert Sans", Arial, sans-serif;
-  --font-display-stack: "Canela", "Baskerville", "Baskerville Old Face", "Times New Roman", serif;
+  --font-display-stack: "Newsreader", Georgia, serif;
 
   /* Figma-Raster 1440px: Inhalt beginnt bei 250px, rechte Kante bei 1190px */
   --page-max: 1440px;
@@ -58,7 +88,8 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display-stack);
-  font-weight: 700;
+  font-weight: 350;
+  font-optical-sizing: auto;
   text-wrap: balance;
 }
 
