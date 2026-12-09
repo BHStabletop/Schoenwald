@@ -6,11 +6,11 @@ import { getLangFromUrl, useTranslations } from "../i18n/ui";
 const lang = getLangFromUrl(Astro.url);
 const de = lang === "de";
 const t = useTranslations(lang);
-const selection = [
-  { image: "shiro-glaze", alt: de ? "Eine Servicekraft hält eine graue Schale mit einem angerichteten Gericht." : "A server holds a grey bowl with a plated dish." },
-  { image: "moments-detail", alt: de ? "Ein Gedeck mit Tasse und Gebäck, von oben fotografiert." : "A cup and a pastry at a place setting, photographed from above." },
-  { image: "create", alt: de ? "Pommes frites und Kaviar auf weißem Porzellan auf einem Marmortisch." : "French fries and caviar on white porcelain on a marble table." },
-  { image: "coffee-tasting", alt: de ? "Weiße Kaffeetassen und eine Glaskanne auf einem runden Holztablett." : "White coffee cups and a glass carafe on a round wooden tray." },
+const featuredPosts = [
+  { code: "DgXKKb_j6VW", alt: de ? "CREATE auf einem festlich gedeckten Tisch mit Kerzen und roten Beeren." : "CREATE on a festive table with candles and red berries." },
+  { code: "DgFHQegoVJl", alt: de ? "Viki Geunes richtet bei Rolling Pin ein Gericht auf KUMO an." : "Viki Geunes plates a dish on KUMO at Rolling Pin." },
+  { code: "DfhEjlYioTQ", alt: de ? "Teetassen und eine Etagere aus der Kollektion MOMENTS in der Brasserie Nitz." : "Teacups and a tiered stand from the MOMENTS collection at Brasserie Nitz." },
+  { code: "De061q3jaHP", alt: de ? "Teller und Kännchen aus der Kollektion ALLURE auf einem runden Marmortisch." : "Plates and jugs from the ALLURE collection on a round marble table." },
 ];
 ---
 <section class="social" id="instagram" aria-label="Instagram" data-feed>
@@ -22,10 +22,14 @@ const selection = [
   </header>
   <figure>
     <div class="social__grid" data-grid>
-      {selection.map(photo => <img src={"/images/editorial/" + photo.image + ".webp"} alt={photo.alt} width="400" height="480" loading="lazy" decoding="async" />)}
+      {featuredPosts.map(post => (
+        <a href={`https://www.instagram.com/p/${post.code}/`} target="_blank" rel="noopener noreferrer">
+          <img src={`/images/instagram/${post.code}.webp`} alt={post.alt} width="840" height="1050" loading="lazy" decoding="async" />
+        </a>
+      ))}
     </div>
     <figcaption class="social__meta">
-      <span data-source>{de ? "Aus dem Schönwald-Katalog" : "From the Schönwald catalogue"}</span>
+      <span data-source>#MySchönwaldMoment</span>
       <div class="social__controls" data-controls hidden>
         <button type="button" data-prev aria-label={t("feed.prev")}>←</button>
         <span data-page aria-live="polite" aria-atomic="true"></span>
@@ -62,6 +66,10 @@ const selection = [
     object-fit: cover;
   }
   .social__grid :global(a) { display: block; }
+  .social__grid :global(a:focus-visible) { outline: 2px solid var(--sd-clay); outline-offset: 3px; }
+  @media (hover: hover) {
+    .social__grid :global(a:hover img) { filter: brightness(.94); }
+  }
   .social__meta { margin-top: 12px; color: var(--sd-clay); font-size: .9rem; }
   .social__controls { gap: 10px; font-variant-numeric: tabular-nums; }
   .social__controls[hidden] { display: none; }
@@ -128,7 +136,7 @@ const selection = [
             continue;
           }
           grid.replaceChildren(...tiles);
-          source.textContent = hashtag === "myschoenwaldmoment" ? "#MySchoenwaldMoment" : "Instagram";
+          source.textContent = ["myschönwaldmoment", "myschoenwaldmoment"].includes(hashtag) ? "#MySchönwaldMoment" : "Instagram";
           const pages = Math.ceil(available.length / pageSize);
           controls.hidden = pages < 2;
           previous.disabled = index === 0;
@@ -151,7 +159,7 @@ const selection = [
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
       observer.disconnect();
-      loadFeed(section).catch(() => { /* Keep the catalogue selection on screen. */ });
+      loadFeed(section).catch(() => { /* The featured posts are already linked in the HTML. */ });
     }, { rootMargin: "500px" });
     observer.observe(section);
   }

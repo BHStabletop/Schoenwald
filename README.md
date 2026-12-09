@@ -52,7 +52,7 @@ npx wrangler pages dev dist
 
 1. Dieses Repo im Cloudflare-Dashboard als neues Pages-Projekt verbinden.
 2. Build-Befehl: `npm run build` — Output-Verzeichnis: `dist`.
-3. Die Vorschau liest den veröffentlichten Schönwald-Feed von `https://schoenwald.pages.dev/api/instagram`. Solange er keine Beiträge liefert, zeigt die Startseite gekennzeichnete Katalogmotive. Für eine direkte Meta-Anbindung als Secrets hinterlegen:
+3. Die Vorschau liest den veröffentlichten Schönwald-Feed von `https://schoenwald.pages.dev/api/instagram`. Bei leerem Feed zeigt die Startseite vier einzeln verlinkte Originalbeiträge aus der Instagram-Galerie der [Schönwald-Markenseite](https://www.bhs-tabletop.com/de-de/schoenwald/). Für eine direkte Meta-Anbindung als Secrets hinterlegen:
    - `IG_ACCESS_TOKEN` (Meta-Langzeit-Token, eigener Account)
    - `IG_BUSINESS_ID`
    - optional `IG_HASHTAG` (Filter; leer = alle Beiträge)

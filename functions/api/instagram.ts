@@ -34,7 +34,7 @@ export async function getFeed(env: Env, request: Request): Promise<Response> {
         const upstream = await fetch(source.href);
         if (upstream.ok) {
           const feed = await upstream.json<{ hashtag?: string; posts?: unknown[] }>();
-          if (feed.hashtag === "myschoenwaldmoment" && Array.isArray(feed.posts)) {
+          if (feed.hashtag?.replace(/ö/g, "oe") === "myschoenwaldmoment" && Array.isArray(feed.posts)) {
             const response = jsonResponse({ hashtag: feed.hashtag, posts: feed.posts }, 200, {
               "cache-control": "public, max-age=900",
             });
@@ -43,14 +43,15 @@ export async function getFeed(env: Env, request: Request): Promise<Response> {
           }
         }
       } catch {
-        // The catalogue gallery remains visible while the public feed is unavailable.
+        // The linked selection remains visible while the public feed is unavailable.
       }
     }
     return jsonResponse({ posts: [], configured: false }, 200, { "cache-control": "no-store" });
   }
 
   // Only show posts tagged with this hashtag (case-insensitive).
-  const hashtag = (env.IG_HASHTAG || "MySchoenwaldMoment").replace(/^#/, "").toLowerCase();
+  const hashtag = (env.IG_HASHTAG || "MySchönwaldMoment").replace(/^#/, "").toLowerCase();
+  const normalizedTag = "#" + hashtag.replace(/ö/g, "oe");
 
   // Fetch the linked account's own media directly. The IG_BUSINESS_ID account is
   // owned by us (connected via its Facebook Page), so instagram_basic is enough —
@@ -86,7 +87,7 @@ export async function getFeed(env: Env, request: Request): Promise<Response> {
 
   const filtered = hashtag
     ? allMedia.filter(
-        (m) => typeof m.caption === "string" && m.caption.toLowerCase().includes(`#${hashtag}`),
+        (m) => typeof m.caption === "string" && m.caption.toLowerCase().replace(/ö/g, "oe").includes(normalizedTag),
       )
     : allMedia;
 
