@@ -18,7 +18,14 @@ const bhsBrand = getBhsRangeUrl(lang);
   </header>
   <div class="journal-inset">
     <nav class="chapter-nav" aria-label={de ? "Kollektionen nach Stil" : "Collections by style"}>
-      {sections.map(section => <a href={"#"+section.id}>{section.label[lang]}</a>)}
+      {sections.map(section =>
+        <a href={"#"+section.id}>
+          <span>{section.label[lang]}</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="m3 3 9 9m-7 0h7V5" stroke="currentColor" stroke-width="1.25" />
+          </svg>
+        </a>
+      )}
     </nav>
     {sections.map(section => <section id={section.id} class="portfolio-group">
       <h2>{section.label[lang]}</h2>
