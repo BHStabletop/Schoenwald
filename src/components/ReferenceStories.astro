@@ -17,6 +17,7 @@ const houses = [
     mobileImage: "pater-noster-mobile",
     alt: de ? "Eine ovale CREATE-Platte mit Inseldekor auf dem Granit vor dem roten Leuchtturm." : "An oval CREATE platter with the island’s bespoke decoration on a rock below the red lighthouse.",
     credit: "BHS tabletop",
+    linkAttrs: { target: "_blank", rel: "noopener noreferrer" },
     href: de ? "https://www.bhs-tabletop.com/de-de/blog/artikel/pater-noster-eine-leuchtturmgeschichte-auf-create/" : "https://www.bhs-tabletop.com/en-en/blog/post/pater-noster-a-lighthouse-story-on-create/",
     link: de ? "Die Geschichte lesen" : "Read the story",
   },
@@ -73,7 +74,7 @@ const houses = [
         <div class="reference__story">
           <h3>{house.name}</h3>
           <p>{house.copy}</p>
-          <a class="editorial-link" href={house.href}><span>{house.link}</span> <i aria-hidden="true">↗</i></a>
+          <a class="editorial-link" href={house.href} {...house.linkAttrs}><span>{house.link}</span> <i aria-hidden="true">↗</i></a>
         </div>
         <footer class="reference__footer">
           <span class="reference__place">{house.place}</span>

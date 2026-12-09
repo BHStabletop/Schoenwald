@@ -111,7 +111,13 @@ const collections = [
   </section>
 
   <section class="contact" id="kontakt">
-    <DisplayTitle lead={de ? "Ihr Tisch." : "Your table."} stacked>{de ? "Ihre Handschrift." : "Your signature."}</DisplayTitle>
-    <a class="editorial-link" href="mailto:schoenwald@schoenwald.com"><span>{de ? "Kontakt aufnehmen" : "Get in touch"}</span> <i aria-hidden="true">↗</i></a>
+    <div class="contact__copy">
+      <DisplayTitle lead={de ? "Ihr Tisch." : "Your table."} stacked>{de ? "Ihre Handschrift." : "Your signature."}</DisplayTitle>
+      <a class="pg-btn" href="https://www.bhs-tabletop.com/de-de/kontakt-beratung/ansprechpartner/#/" target="_blank" rel="noopener noreferrer">
+        {de ? "Kontakt aufnehmen" : "Get in touch"} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <img class="contact__photo" src={img+"form-98.webp"} width="821" height="900" loading="lazy"
+      alt={de ? "Zwei Gäste beim Kaffee. Auf dem Marmortisch stehen weißes Porzellan und eine Etagere mit Pralinen." : "Two guests sharing coffee at a marble table set with white porcelain and a tiered stand of chocolates."} />
   </section>
 </div>

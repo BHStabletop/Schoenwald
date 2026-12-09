@@ -26,7 +26,7 @@ const catalogueUrl = "https://www.bhs-tabletop.com/" + (de ? "de-de" : "en-en") 
     <h2 id="award-heading">{item.award.name}</h2>
     <div>
       <p>{item.award.story[lang]}</p>
-      <a class="text-link" href={item.award.article[lang]}>{de ? "Die Geschichte hinter KUMO" : "The story behind KUMO"} <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href={item.award.article[lang]} target="_blank" rel="noopener noreferrer">{de ? "Die Geschichte hinter KUMO" : "The story behind KUMO"} <span aria-hidden="true">↗</span></a>
     </div>
   </section>}
   <section class="feature-spread journal-inset">
@@ -35,7 +35,7 @@ const catalogueUrl = "https://www.bhs-tabletop.com/" + (de ? "de-de" : "en-en") 
       <DisplayTitle lead={de ? "Am" : "At the"}>{de ? "Tisch" : "table"}</DisplayTitle>
       <p>{item.story[lang]}</p>
       {author && <a class="text-link" href={getLocalizedPath("/designer/", lang)+"#"+author.id}>Design · {author.name} <span aria-hidden="true">→</span></a>}
-      {hasProductRange && <a class="text-link" href={catalogueUrl+item.slug+"/"}>{de ? "Zum Produktsortiment" : "View the product range"} <span aria-hidden="true">↗</span></a>}
+      {hasProductRange && <a class="text-link" href={catalogueUrl+item.slug+"/"} target="_blank" rel="noopener noreferrer">{de ? "Zum Produktsortiment" : "View the product range"} <span aria-hidden="true">↗</span></a>}
       <a class="text-link" href={getLocalizedPath("/#kontakt",lang)}>{de ? "Zu "+item.name+" beraten lassen" : "Enquire about "+item.name} <span aria-hidden="true">→</span></a>
     </div>
   </section>

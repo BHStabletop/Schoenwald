@@ -25,7 +25,7 @@ const bhsBrand = getBhsRangeUrl(lang);
       <div class="portfolio-grid">
         {catalogue.filter(item => item.section === section.id).map(item => {
           const href = getBhsRangeUrl(lang, item.slug);
-          return <a class="folio" href={href}>
+          return <a class="folio" href={href} target="_blank" rel="noopener noreferrer">
             <img src={"/images/editorial/"+item.slug+".webp"} alt="" loading="lazy" width="720" height="790" />
             <h3>{item.name}<span aria-hidden="true">↗</span></h3>
             <p>{item.lead[lang]}</p>
@@ -34,6 +34,6 @@ const bhsBrand = getBhsRangeUrl(lang);
         })}
       </div>
     </section>)}
-    <a class="text-link range-link" href={bhsBrand}>{de ? "Zum Schönwald-Sortiment bei BHS tabletop" : "Explore the Schönwald range at BHS tabletop"} <span aria-hidden="true">↗</span></a>
+    <a class="text-link range-link" href={bhsBrand} target="_blank" rel="noopener noreferrer">{de ? "Zum Schönwald-Sortiment bei BHS tabletop" : "Explore the Schönwald range at BHS tabletop"} <span aria-hidden="true">↗</span></a>
   </div>
 </div>
