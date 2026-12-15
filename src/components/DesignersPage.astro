@@ -1,5 +1,5 @@
 ---
-import DisplayTitle from "./DisplayTitle.astro";
+import PhotoCover from "./PhotoCover.astro";
 import { catalogue, designers, getBhsRangeUrl } from "../data/catalogue";
 import { getLangFromUrl } from "../i18n/ui";
 import "../styles/editorial.css";
@@ -8,20 +8,20 @@ const lang = getLangFromUrl(Astro.url);
 const de = lang === "de";
 ---
 <article class="journal">
-  <header class="journal-cover designer-cover">
-    <div>
-      <DisplayTitle as="h1" lead={de ? "Unsere" : "Meet our"}>{de ? "Designer" : "designers"}</DisplayTitle>
-      <p>{de ? "Wer zeichnet den Rand einer Tasse? Wer gibt einem Teller seine Kontur? Im Atelier von Schönwald treffen die Erfahrung mit Porzellan und die Handschriften unterschiedlicher Designer aufeinander." : "Who draws the lip of a cup or gives a plate its outline? In the Schönwald studio, experience in porcelain meets the individual hands of the designers."}</p>
-    </div>
-    <img src="/images/editorial/atelier.webp" width="943" height="1100" fetchpriority="high" alt={de ? "Im Atelier betrachtet das Designteam gemeinsam Gedecke und Porzellanformen." : "The design team examines porcelain and place settings in the studio."} />
-  </header>
+  <PhotoCover lead={de ? "Unsere" : "Meet our"} title={de ? "Designer" : "designers"}
+    image="atelier.webp" width={1245} height={1452} position="50% 36%"
+    alt={de ? "Das Schönwald-Team betrachtet im Atelier verschiedene Porzellanformen." : "The Schönwald team examines porcelain shapes in the studio."} />
   <div class="journal-inset">
+    <p class="journal-intro">{de ? "Eine Form trägt die Handschrift der Menschen, die sie entwerfen. Lernen Sie die Designer kennen, die gemeinsam mit SCHÖNWALD Porzellan für Restaurants und Hotels gestalten." : "A shape carries the signature of the people who draw it. Meet the designers who work with SCHÖNWALD to create porcelain for restaurants and hotels."}</p>
     {designers.map(person => <section class="designer-profile" id={person.id}>
       <div class="portraits">
         {person.portraits.map((portrait,i) => <img src={"/images/editorial/"+portrait+".webp"} width="210" height="270" loading="lazy" alt={person.portraits.length === 1 ? person.name : person.name.split(" & ")[i]} />)}
       </div>
-      <h2>{person.name}</h2>
       <div class="profile-notes">
+        <h2>{person.name.split(" & ").map((name, i) => {
+          const lastSpace = name.lastIndexOf(" ");
+          return <span class="designer-signature">{i > 0 && " & "}<span class="type-accent">{name.slice(0, lastSpace)}</span>{" "}{name.slice(lastSpace + 1)}</span>;
+        })}</h2>
         <p>{person.text[lang]}</p>
         <div class="works">{catalogue.filter(item => item.designer === person.id).map(item =>
           <a class="text-link" href={getBhsRangeUrl(lang, item.slug)} target="_blank" rel="noopener noreferrer">{item.name} <span aria-hidden="true">↗</span></a>)}</div>

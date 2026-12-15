@@ -40,19 +40,13 @@ const collections = [
   <section class="moment">
     <img class="moment__photo" src={img+"austern.webp"} width="867" height="1115" fetchpriority="high"
       alt={de ? "Austern und Zitronenspalten auf einem weißen Porzellanteller." : "Oysters and lemon wedges on a white porcelain plate."} />
-    <div class="moment__content">
-      <h1><img src={img+"shape-the-moment.png"} width="2003" height="474" alt="Shape the moment." /></h1>
-      <div class="moment__intro">
-        <p>{de ? "Design, das Restaurants und Hotels unverwechselbar macht." : "Design that sets restaurants and hotels apart."}</p>
-        <a class="editorial-link" href="#kollektionen"><span>{de ? "Kollektionen entdecken" : "Explore the collections"}</span> <i aria-hidden="true">↓</i></a>
-      </div>
-    </div>
+    <h1><img src={img+"shape-the-moment.png"} width="2003" height="474" alt="Shape the moment." /></h1>
   </section>
 
   <section id="kollektionen" class="selection" aria-label={de ? "Kollektionen" : "Collections"}>
     <header class="table-story">
       <DisplayTitle lead={de ? "Noch vor dem" : "Before the"} stacked>{de ? "ersten Gang" : "first course"}</DisplayTitle>
-      <p>{de ? "Bei SCHÖNWALD erzählt jeder Tisch eine Geschichte. Seit 1879 im Handwerk verwurzelt, sind unsere Kollektionen an den schönsten Orten der Welt zu Hause und prägen dort angesagte Adressen. Ihr unverwechselbares Design gibt jedem Konzept eine eigene Identität und schafft Momente, die bleiben." : "At SCHÖNWALD, every table tells a story. Rooted in craftsmanship since 1879, our collections are at home in some of the world’s most beautiful places, shaping the character of sought-after restaurants and hotels. Their distinctive design gives each concept an identity of its own and creates moments that stay with guests."}</p>
+      <p>{de ? "Kollektionen, so außergewöhnlich wie Ihr Konzept. Mit expressiven Formen setzt SCHÖNWALD Gerichte in Szene und gibt Restaurants und Hotels an den schönsten Orten der Welt eine eigene Handschrift. Daran erinnern sich Gäste." : "Collections as distinctive as your concept. Expressive shapes frame each dish and give restaurants and hotels in some of the world’s most beautiful places a signature their guests remember."}</p>
       <ul class="table-story__proofs" role="list">
         <li>{de ? "Seit 1879" : "Since 1879"}</li>
         <li>{de ? "German Design Award 2027 für KUMO" : "German Design Award 2027 for KUMO"}</li>
@@ -74,7 +68,7 @@ const collections = [
   <section class="service">
     <div class="service__copy">
       <DisplayTitle lead={de ? "Ein Moment" : "A moment"} stacked>{de ? "am Tisch" : "at the table"}</DisplayTitle>
-      <p>{de ? "Eine Tasse, mit beiden Händen gereicht. In der goldenen Brühe schwimmen rosa Blüten. Beim Absetzen fällt das Licht auf den weißen Rand. Für einen Augenblick sind Geschirr, Gericht und die Geste des Service eins." : "A cup offered with both hands. Pink petals float on golden broth. As the cup is set down, light catches its white rim. For a moment, the porcelain, the dish and the gesture of service come together."}</p>
+      <p>{de ? "Formvollendetes Design beginnt im Detail. Die Finger folgen dem feinen Relief der Tasse. Beim Anheben fällt das Licht auf den Bogen des Henkels. Was mit Liebe gestaltet ist, wird beim Servieren spürbar." : "A fingertip follows the cup’s fine relief. As the cup is lifted, light catches the curve of its handle. The care that goes into the design is felt the moment it is served."}</p>
     </div>
     <img src={img+"service.webp"} width="1560" height="916" loading="lazy"
       alt={de ? "Zwei Hände halten die Untertasse. In der weißen Tasse schwimmen Blüten auf einer Brühe." : "Two hands hold the saucer. Flower petals float on broth in the white cup."} />
@@ -85,7 +79,7 @@ const collections = [
       alt={de ? "Das Team betrachtet eine weiße Tasse mit Untertasse. Weitere Porzellanformen stehen auf dem Ateliertisch." : "The team looks at a white cup and saucer, with more porcelain pieces on the studio table."} />
     <div class="studio__copy">
       <DisplayTitle lead={de ? "Entwürfe mit" : "Designs with a"} stacked>{de ? "Handschrift" : "signature"}</DisplayTitle>
-      <p>{de ? "Wie liegt die Tasse in der Hand? Wie sitzt sie auf der Untertasse? Im Atelier prüft das Team solche Details am Porzellan selbst, vom ersten Entwurf bis zur fertigen Form." : "How does the cup feel in the hand? How does it sit on its saucer? In the studio, the team works through these details with the porcelain in hand, from the first design to the finished piece."}</p>
+      <p>{de ? "SCHÖNWALD arbeitet mit renommierten externen Designern. Claudia Schoemig gibt KUMO seine weichen Konturen, Christian Haas zeichnet die feinen Relieflinien von DELIGHT VIBES. Im Schönwald-Atelier wird aus jedem Entwurf Porzellan für den gedeckten Tisch." : "SCHÖNWALD collaborates with leading independent designers. Claudia Schoemig shapes the soft contours of KUMO, Christian Haas the fine relief lines of DELIGHT VIBES. In the Schönwald studio, each design becomes porcelain for the table."}</p>
       <ul class="studio__awards" role="list" aria-label={de ? "Designauszeichnungen" : "Design awards"}>
         {designAwards.map(award => <li>
           <img src={img+"awards/"+award.file+".webp"} alt={award.label} lang="en" width={award.width} height="184" loading="lazy" />

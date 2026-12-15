@@ -5,13 +5,14 @@ const copy = (de: string, en: string): Copy => ({ de, en });
 
 const bhsRangePaths: Partial<Record<string, Copy>> = {
   "shiro-glaze": copy("shiro-gesamt", "shiro-total"),
-  moments: copy("dekore/moments", "decors/moments"),
-  // LIVO has no published BHS product range yet.
+  // These catalogue launches have no dedicated BHS product page yet.
+  coco: copy("", ""),
   livo: copy("", ""),
 };
 
 export function getBhsRangeUrl(lang: Lang, slug = ""): string {
-  const path = bhsRangePaths[slug]?.[lang] ?? slug;
+  const isDecor = focusDecors.some(decor => decor.slug === slug);
+  const path = bhsRangePaths[slug]?.[lang] ?? (isDecor ? (lang === "de" ? "dekore/" : "decors/") + slug : slug);
   const locale = lang === "de" ? "de-de" : "en-en";
   return `https://www.bhs-tabletop.com/${locale}/schoenwald/${path ? path + "/" : ""}`;
 }
@@ -21,7 +22,7 @@ export const sections = [
   { id: "elegant", label: copy("Elegant", "Elegant") },
   { id: "classic", label: copy("Classic", "Classic") },
   { id: "contemporary", label: copy("Contemporary", "Contemporary") },
-  { id: "decor", label: copy("Dekor", "Decor") },
+  { id: "decor", label: copy("Dekore", "Decors") },
 ] as const;
 
 export const designers = [
@@ -114,4 +115,16 @@ export const catalogue: Entry[] = [
   { slug: "moments", name: "MOMENTS", section: "decor", designer: "ellen-harbo",
     lead: copy("Ellen Harbos Dekor auf der FORM 98.", "Ellen Harbo’s decor on FORM 98."),
     story: copy("Eine feine Linie fährt den Rand nach. Auf dem nächsten Stück verändert sich die Zeichnung. Legt man die Teller und Schalen nebeneinander, entsteht aus den Akzenten ein eigenes Gedeck.", "A fine line traces the rim. On the next piece the drawing changes. Place the plates and bowls side by side and the accents form a setting of their own.") },
+];
+
+export const focusDecors: Pick<Entry, "slug" | "name" | "lead">[] = [
+  { slug: "coco", name: "COCO", lead: copy("Feine Metalliclinien auf DELIGHT und CREATE.", "Fine metallic lines on DELIGHT and CREATE.") },
+  { slug: "nature-infused", name: "NATURE INFUSED", lead: copy("Warme Erdtöne und feine Verästelungen.", "Warm earth tones and delicate branches.") },
+  { slug: "floral-charm", name: "FLORAL CHARM", lead: copy("Grüne Blattranken zeichnen den Tellerrand nach.", "Green botanical motifs trace the rim.") },
+  ...catalogue.filter(item => item.section === "decor"),
+  { slug: "komodo", name: "KOMODO", lead: copy("Dunkle, vulkanische Erdtöne.", "Deep tones inspired by volcanic earth.") },
+  { slug: "maritime", name: "MARITIME", lead: copy("Blaue und rote Motive aus der Welt des Meeres.", "Blue and red motifs drawn from the sea.") },
+  { slug: "shabby-chic", name: "SHABBY CHIC", lead: copy("Vintage-Oberflächen in Graublau und Steintönen.", "Vintage finishes in grey-blue and stone tones.") },
+  { slug: "slate", name: "SLATE", lead: copy("Dunkle Schieferoptik mit feiner Struktur.", "A dark, finely textured slate effect.") },
+  { slug: "mer", name: "MER", lead: copy("Tiefes Blau mit goldfarbenen Akzenten.", "Deep blue touched with gold.") },
 ];

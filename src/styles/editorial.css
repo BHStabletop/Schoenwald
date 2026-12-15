@@ -29,7 +29,14 @@
 .journal-cover > img { width: 100%; height: clamp(370px,39vw,625px); object-fit: cover; }
 .journal-cover h1 { max-width:100%; font-size:clamp(1.9rem,13.4cqi,6.5rem); }
 .portfolio-group h2 { text-transform:uppercase; }
-.designer-cover > img { object-position: center 33%; }
+.journal .journal-intro {
+  margin: clamp(32px, 4vw, 72px) auto;
+  max-width: 46ch;
+  color: var(--sd-clay);
+  font: 400 clamp(1.45rem, 2.45vw, 2.65rem)/1.18 var(--font-display-stack);
+  text-align: center;
+  text-wrap: pretty;
+}
 .brand-cover > img { object-position: center 52%; }
 .chapter-nav {
   --chapter-rule: color-mix(in srgb, var(--sd-clay) 32%, var(--sd-paper));
@@ -63,20 +70,32 @@
 .text-link:hover,.back-link:hover { color: var(--sd-clay); }
 .portfolio-group,.designer-profile { scroll-margin-top: 20px; }
 .portfolio-group { padding-top: clamp(48px,6vw,105px); }
-.portfolio-group h2 { margin-bottom: clamp(18px,2vw,34px); }
-.portfolio-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(36px,4vw,70px) clamp(18px,2.4vw,44px); }
+.portfolio-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 12px clamp(22px, 4vw, 64px); margin-bottom: clamp(18px,2vw,34px); }
+.portfolio-heading h2 { font-size: clamp(2.4rem, 5.2vw, 6rem); }
+.portfolio-heading img { width: clamp(110px, 12vw, 175px); height: auto; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(36px,4vw,70px) clamp(18px,2.4vw,44px); }
 .folio { display: block; text-decoration: none; }
-.folio img { width: 100%; height: auto; aspect-ratio: 1.11; object-fit: cover; }
+.folio img { width: 100%; height: auto; aspect-ratio: 1.2; object-fit: cover; }
 .folio h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: clamp(1.6rem,2.32vw,2.85rem); font-weight: 400; margin-block: 18px 7px; }
 .folio h3 span { font: 1.1rem var(--font-sans-stack); }
 .folio:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
 .folio p { font-size: 1rem; }
 .range-link { margin-top: clamp(32px,4vw,70px); }
-.designer-profile { display: grid; grid-template-columns: minmax(120px,.56fr) minmax(0,1fr) minmax(0,1.36fr); gap: clamp(18px,4vw,66px); align-items: start; padding-block: clamp(36px,4.3vw,74px); border-bottom: 1px solid var(--sd-rule); }
-.designer-profile:first-child { padding-top: clamp(48px,6vw,105px); }
-.designer-profile h2 { font-size: clamp(2.3rem,3.8vw,4.75rem); }
-.portraits { display:flex; max-width:215px; }
-.portraits img { width:0; flex:1 1 0; height:clamp(124px,12.7vw,196px); object-fit:cover; object-position: center 32%; }
+.designer-profile { display: grid; grid-template-columns: minmax(0,.84fr) minmax(0,1fr); gap: clamp(28px,6vw,100px); align-items: center; padding-block: clamp(32px,4.3vw,74px); border-top: 1px solid var(--sd-rule); }
+.designer-profile h2 { font-size: clamp(2.35rem,4.9vw,5.6rem); margin-bottom: .35em; }
+.designer-signature { display: inline-block; }
+.designer-signature + .designer-signature { margin-inline-start: .2em; }
+.portraits { display: flex; justify-content: center; gap: 6px; }
+.portraits img { width: 0; max-width: 365px; flex: 1 1 0; height: clamp(210px,32vw,445px); object-fit: cover; object-position: center 30%; }
+.decor-service {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center;
+  gap: clamp(24px, 5vw, 84px); margin-top: clamp(48px, 7vw, 110px);
+  padding: clamp(28px, 4.5vw, 82px); background: var(--sd-secondary);
+}
+.decor-service p { margin-block: 1.35em .6em; }
+.decor-service__photos { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(10px, 1.4vw, 24px); align-items: start; }
+.decor-service__photos img { width: 100%; height: auto; }
+.decor-service__photos img:last-child { margin-top: 22%; }
 .works { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.2rem; margin-top: 12px; }
 .works a { font-size: .86rem; }
 .feature-spread,.heritage-block,.reading-block {
@@ -105,11 +124,10 @@
 .collection-award + .feature-spread { padding-bottom: 0; }
 @media(max-width:850px) {
   .portfolio-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .designer-profile { grid-template-columns: 140px minmax(0,1fr); gap:12px 30px; }
-  .portraits { grid-row: span 2; }
+  .chapter-nav a { font-size: 1.14rem; }
 }
 @media(max-width:680px) {
-  .journal-cover,.feature-spread,.reading-block,.heritage-block,.collection-award { grid-template-columns:minmax(0,1fr); }
+  .journal-cover,.feature-spread,.reading-block,.heritage-block,.collection-award,.decor-service { grid-template-columns:minmax(0,1fr); }
   .journal-cover > div { padding-block:38px; }
   .journal-cover > img { height:clamp(210px,60vw,380px); }
   .chapter-nav { flex-direction: column; }
@@ -120,9 +138,8 @@
 @media(max-width:520px) {
   .portfolio-group h2,.reading-block h2 { font-size:clamp(2rem,9.3vw,2.5rem); }
   .portfolio-grid { grid-template-columns:1fr; }
-  .designer-profile { grid-template-columns: minmax(66px,27%) minmax(0,1fr); align-items:center; gap:18px; }
-  .portraits { grid-row:auto; }
-  .portraits img { height:110px; }
-  .profile-notes { grid-column:1/-1; }
-  .designer-profile h2 { font-size:clamp(1.95rem,7.7vw,2.6rem); }
+  .designer-profile { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .portraits { justify-content: start; }
+  .portraits img { max-width: 275px; height: clamp(240px, 65vw, 325px); }
+  .designer-profile h2 { font-size: clamp(2.2rem, 9.5vw, 3.2rem); }
 }

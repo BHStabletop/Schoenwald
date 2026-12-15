@@ -1,7 +1,8 @@
 ---
+import PhotoCover from "./PhotoCover.astro";
 import DisplayTitle from "./DisplayTitle.astro";
 import { getLangFromUrl } from "../i18n/ui";
-import { catalogue, getBhsRangeUrl, sections } from "../data/catalogue";
+import { catalogue, focusDecors, getBhsRangeUrl, sections } from "../data/catalogue";
 import "../styles/editorial.css";
 
 const lang = getLangFromUrl(Astro.url);
@@ -9,16 +10,13 @@ const de = lang === "de";
 const bhsBrand = getBhsRangeUrl(lang);
 ---
 <div class="journal">
-  <header class="journal-cover">
-    <div>
-      <DisplayTitle as="h1" lead={de ? "Unsere" : "Our"} stacked>{de ? "Kollektionen" : "collections"}</DisplayTitle>
-      <p>{de ? "Welche Form passt zu Ihrer Küche? Ein schmaler Rand lässt dem Gericht die ganze Fläche. Eine breite Fahne rückt eine einzelne Zutat ins Zentrum. Hier beginnt die Auswahl für Ihren Tisch." : "Which shape suits your kitchen? A narrow rim leaves the whole plate to the food. A wide one can bring a single ingredient into focus. Find the pieces for your table."}</p>
-    </div>
-    <img src="/images/editorial/create-detail.webp" width="850" height="850" fetchpriority="high" alt={de ? "Ein gedeckter Tisch mit unterschiedlich angerichteten Speisen auf CREATE." : "A table set with different dishes on CREATE porcelain."} />
-  </header>
+  <PhotoCover lead={de ? "Unsere" : "Our"} title={de ? "Kollektionen" : "collections"}
+    image="coco.webp" width={1243} height={1452} position="50% 54%"
+    alt={de ? "Drei Gerichte auf weißem Porzellan mit den feinen Metalliclinien von COCO." : "Three dishes on white porcelain with the fine metallic lines of COCO."} />
   <div class="journal-inset">
+    <p class="journal-intro">{de ? "Vom ersten Kaffee bis zum letzten Gang gibt jede Kollektion dem gedeckten Tisch eine eigene Handschrift. Entdecken Sie die Formen und Dekore, die zu Ihrem Konzept passen." : "From the first coffee to the final course, each collection gives the table a character of its own. Explore the shapes and patterns that suit your concept."}</p>
     <nav class="chapter-nav" aria-label={de ? "Kollektionen nach Stil" : "Collections by style"}>
-      {sections.map(section =>
+      {[...sections, { id: "decor-service", label: { de: "Decor Service", en: "Decor Service" } }].map(section =>
         <a href={"#"+section.id}>
           <span>{section.label[lang]}</span>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -28,9 +26,12 @@ const bhsBrand = getBhsRangeUrl(lang);
       )}
     </nav>
     {sections.map(section => <section id={section.id} class="portfolio-group">
-      <h2>{section.label[lang]}</h2>
+      <header class="portfolio-heading">
+        <h2>{section.label[lang]}</h2>
+        {section.id === "premium" && <img src="/images/editorial/noble-china.png" alt="Noble China" width="404" height="88" loading="lazy" />}
+      </header>
       <div class="portfolio-grid">
-        {catalogue.filter(item => item.section === section.id).map(item => {
+        {(section.id === "decor" ? focusDecors : catalogue.filter(item => item.section === section.id)).map(item => {
           const href = getBhsRangeUrl(lang, item.slug);
           return <a class="folio" href={href} target="_blank" rel="noopener noreferrer">
             <img src={"/images/editorial/"+item.slug+".webp"} alt="" loading="lazy" width="720" height="790" />
@@ -41,6 +42,17 @@ const bhsBrand = getBhsRangeUrl(lang);
         })}
       </div>
     </section>)}
+    <section class="decor-service" id="decor-service">
+      <div>
+        <DisplayTitle lead={de ? "Ihr eigener Dekor" : "Your own pattern"} stacked>Decor Service</DisplayTitle>
+        <p>{de ? "Ein Signet auf der Tasse, ein farbiger Rand oder ein Muster für das ganze Gedeck. Gemeinsam mit Ihnen entwickelt der Decor Service einen Dekor für Ihr Haus. Auf Porzellan bemustert, lässt sich die Wirkung am gedeckten Tisch beurteilen." : "A monogram on a cup, a coloured rim or a pattern across the whole setting. The Decor Service works with you to develop a design for your house. A sample on porcelain lets you see it at the table."}</p>
+        <a class="text-link" href={de ? "https://www.bhs-tabletop.com/de-de/produktservice/dekorservice/" : "https://www.bhs-tabletop.com/en-en/productservice/decoration-service/"} target="_blank" rel="noopener noreferrer">{de ? "Zum Decor Service" : "Explore the Decor Service"} <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="decor-service__photos">
+        <img src="/images/editorial/dekor-auflegen.webp" width="281" height="204" loading="lazy" alt={de ? "Ein grüner Dekor wird von Hand auf weißes Porzellan aufgebracht." : "A green decoration being applied to white porcelain by hand."} />
+        <img src="/images/editorial/dekor-muster.webp" width="398" height="281" loading="lazy" alt={de ? "Dekorierte Musterteller mit blauen und grünen Motiven." : "Sample plates with blue and green decorations."} />
+      </div>
+    </section>
     <a class="text-link range-link" href={bhsBrand} target="_blank" rel="noopener noreferrer">{de ? "Zum Schönwald-Sortiment bei BHS tabletop" : "Explore the Schönwald range at BHS tabletop"} <span aria-hidden="true">↗</span></a>
   </div>
 </div>
