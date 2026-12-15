@@ -28,7 +28,7 @@
   isolation: isolate;
   display: grid;
   justify-items: center;
-  align-content: start;
+  align-content: center;
   min-height: clamp(510px, 92svh, 1050px);
   overflow: hidden;
   background: var(--sd-ink);
@@ -49,12 +49,17 @@
   z-index: -1;
   background: linear-gradient(180deg, rgb(20 9 5 / .58), rgb(20 9 5 / .55) 40%, transparent 74%);
 }
-.moment h1 { width: min(74vw, 1150px); margin: clamp(114px, 16svh, 205px) 0 0; }
-.moment h1 img { display: block; width: 100%; height: auto; }
+.moment h1 { width: min(74vw, 1150px); margin: 0; }
+.moment h1 img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 3px rgb(26 13 8 / .55));
+}
 @media (max-width: 680px) {
   .moment { min-height: clamp(450px, 86svh, 850px); }
   .moment__photo { object-position: 50% 78%; }
-  .moment h1 { width: calc(100% - 2 * var(--sd-gutter)); margin-top: clamp(110px, 22svh, 205px); }
+  .moment h1 { width: calc(100% - 2 * var(--sd-gutter)); }
 }
 .selection,.studio { padding-inline: var(--sd-gutter); max-width: 1880px; margin-inline: auto; }
 .selection {
