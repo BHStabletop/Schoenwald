@@ -54,7 +54,7 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 2px 3px rgb(26 13 8 / .55));
+  filter: drop-shadow(0 1px clamp(5px, .7vw, 10px) rgb(26 13 8 / .42));
 }
 @media (max-width: 680px) {
   .moment { min-height: clamp(450px, 86svh, 850px); }
