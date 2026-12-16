@@ -1,0 +1,45 @@
+---
+/**
+ * Canonical URL, hreflang alternates (DE/EN) and Open Graph / Twitter tags.
+ * Absolute URLs come from `site` in astro.config.mjs — update it when the
+ * custom domain goes live. Identical in Heart&Soul, Playground, Schönwald and Bauscher.
+ */
+interface Props {
+  title: string;
+  description: string;
+  lang: "de" | "en";
+  siteName: string;
+  image?: string;
+}
+
+const { title, description, lang, siteName, image = "/og-image.jpg" } = Astro.props;
+const site = Astro.site ?? Astro.url;
+
+const path = Astro.url.pathname;
+const dePath = path === "/en" || path.startsWith("/en/") ? path.slice(3) || "/" : path;
+const enPath = dePath === "/" ? "/en/" : `/en${dePath}`;
+
+const abs = (p: string) => new URL(p, site).href;
+const canonical = abs(path);
+const imageUrl = abs(image);
+---
+
+<link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang="de" href={abs(dePath)} />
+<link rel="alternate" hreflang="en" href={abs(enPath)} />
+<link rel="alternate" hreflang="x-default" href={abs(dePath)} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={lang === "de" ? "de_DE" : "en_US"} />
+<meta property="og:locale:alternate" content={lang === "de" ? "en_US" : "de_DE"} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
