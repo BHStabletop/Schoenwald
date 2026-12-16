@@ -43,7 +43,7 @@ export const ui = {
     // Cookie banner
     "cookie.title": "Wir verwenden Cookies",
     "cookie.text":
-      "Wir nutzen notwendige Cookies, damit diese Website funktioniert. Mit deiner Zustimmung nutzen wir außerdem Google Analytics (über Google Tag Manager), um die Nutzung der Website zu verstehen und zu verbessern, und zeigen eingebettete YouTube-Videos an. Mehr dazu in unserer",
+      "Wir nutzen notwendige Cookies, damit diese Website funktioniert. Mit Ihrer Zustimmung nutzen wir außerdem Google Analytics (über Google Tag Manager), um die Nutzung der Website zu verstehen und zu verbessern, und zeigen eingebettete YouTube-Videos an. Mehr dazu in unserer",
     "cookie.privacyLink": "Datenschutzerklärung",
     "cookie.acceptAll": "Alle akzeptieren",
     "cookie.rejectAll": "Nur notwendige",

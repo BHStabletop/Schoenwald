@@ -1,0 +1,112 @@
+---
+/**
+ * YouTube-Video auf „Über die Marke" – identisch zur Umsetzung bei Playground/Heart&Soul.
+ * Wird nur gerendert, wenn in src/data/brand.ts `video.youtubeId` gesetzt ist.
+ */
+import { brand } from "../data/brand";
+import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
+
+const lang = getLangFromUrl(Astro.url);
+---
+
+<section class="pg-section pg-brand__videosec">
+  {/* DSGVO: Kein iframe im HTML. Das YouTube-Video wird erst nach Cookie-Einwilligung per Script eingefügt
+      und bei Widerruf wieder entfernt – vorher keine Verbindung zu YouTube/Google. */}
+  <div class="pg-brand__video" data-yt-video={brand.video.youtubeId} data-yt-title={brand.video.title[lang]}>
+    <div class="pg-brand__videoconsent" data-yt-placeholder>
+      <h2>{brand.video.heading[lang]}</h2>
+      <p>{brand.video.consentText[lang]}</p>
+      <button type="button" class="pg-btn" data-yt-consent>{brand.video.consentCta[lang]}</button>
+      <a href={getLocalizedPath("/datenschutz", lang)}>{brand.video.privacyLink[lang]}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pg-brand__videosec {
+    padding-inline: var(--content-inset);
+  }
+  .pg-brand__video {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 940 / 556;
+    background: var(--color-surface);
+    padding: 20px;
+  }
+  .pg-brand__video h2 {
+    margin: 0;
+    color: var(--color-accent);
+    text-align: center;
+    font-size: clamp(2rem, 1.2rem + 2.6vw, 3.75rem);
+    line-height: 1.05;
+  }
+  .pg-brand__video.has-video {
+    padding: 0;
+    background: #000;
+  }
+  .pg-brand__video :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .pg-brand__videoconsent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 560px;
+    text-align: center;
+  }
+  .pg-brand__videoconsent[hidden] {
+    display: none;
+  }
+  .pg-brand__videoconsent p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+  .pg-brand__videoconsent a {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    text-underline-offset: 3px;
+  }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>("[data-yt-video]");
+  const placeholder = box?.querySelector<HTMLElement>("[data-yt-placeholder]");
+
+  const hasConsent = () => {
+    try {
+      return localStorage.getItem("cookie-consent") === "accepted";
+    } catch {
+      return false;
+    }
+  };
+
+  const sync = () => {
+    if (!box || !placeholder) return;
+    const iframe = box.querySelector("iframe");
+    if (hasConsent() && !iframe) {
+      const el = document.createElement("iframe");
+      el.src = `https://www.youtube-nocookie.com/embed/${box.dataset.ytVideo}?rel=0`;
+      el.title = box.dataset.ytTitle || "YouTube";
+      el.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      el.referrerPolicy = "strict-origin-when-cross-origin";
+      el.allowFullscreen = true;
+      box.append(el);
+      box.classList.add("has-video");
+      placeholder.hidden = true;
+    } else if (!hasConsent() && iframe) {
+      // Einwilligung widerrufen: Video sofort entfernen
+      iframe.remove();
+      box.classList.remove("has-video");
+      placeholder.hidden = false;
+    }
+  };
+
+  box?.querySelector("[data-yt-consent]")?.addEventListener("click", () => {
+    window.dispatchEvent(new Event("cookie-consent:open"));
+  });
+  window.addEventListener("cookie-consent-updated", sync);
+  sync();
+</script>

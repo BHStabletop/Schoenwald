@@ -2,6 +2,8 @@
 import DisplayTitle from "./DisplayTitle.astro";
 import { getLangFromUrl, getLocalizedPath } from "../i18n/ui";
 import "../styles/editorial.css";
+import BrandVideo from "./BrandVideo.astro";
+import { brand } from "../data/brand";
 
 const lang = getLangFromUrl(Astro.url);
 const de = lang === "de";
@@ -44,4 +46,5 @@ const de = lang === "de";
     </div>
     <img src="/images/editorial/moments-detail.webp" width="800" height="800" loading="lazy" alt={de ? "FORM 98 mit dem fein gezeichneten Dekor MOMENTS." : "FORM 98 with the finely drawn MOMENTS decor."} />
   </section>
+  {brand.video.youtubeId && <BrandVideo />}
 </article>
